@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Super Admin | SiGura</title>
+  <link rel="icon" href="/asset/image/icon.png">
+  <meta name="theme-color" content="#0b2540">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/asset/image/apple-touch-icon.png">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/asset/css/style.css">
+  <style>
+    /* ---------- Halaman admin ---------- */
+    .adm-body { padding: 2rem 0 5rem; }
+    .adm-tabs { display: grid; grid-template-columns: repeat(5, 1fr); max-width: 860px; margin: 0 0 1.5rem; }
+    .adm-tabs span { display: inline-block; min-width: 1.4rem; margin-left: .3rem; padding: 0 .35rem; border-radius: 99px; background: var(--line); font-size: .78rem; line-height: 1.4rem; }
+    .adm-tabs button.active span { background: var(--navy); color: #fff; }
+    .adm-panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 1.5rem; }
+    .adm-toolbar { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; justify-content: space-between; margin-bottom: 1.25rem; }
+    .adm-toolbar .left { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+    .adm-input, .adm-select { border: 1.5px solid var(--line); border-radius: 99px; padding: .6rem 1rem; font: inherit; background: #fff; color: var(--ink); }
+    .adm-input { min-width: 240px; }
+    .adm-input:focus, .adm-select:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px var(--teal-soft); }
+    .adm-table-wrap { overflow-x: auto; }
+    .adm-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+    .adm-table th { text-align: left; color: var(--slate); font-weight: 600; font-size: .82rem; padding: .6rem .75rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    .adm-table td { padding: .75rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
+    .adm-table tr:last-child td { border-bottom: 0; }
+    .adm-table .muted { color: var(--slate); font-size: .85rem; }
+    .adm-table img { width: 56px; height: 42px; object-fit: cover; border-radius: 8px; display: block; }
+    .adm-table select { border: 1.5px solid var(--line); border-radius: 8px; padding: .35rem .5rem; font: inherit; background: #fff; }
+    .role-tag { display: inline-block; padding: .15rem .6rem; border-radius: 99px; font-size: .78rem; font-weight: 700; background: var(--water-soft); color: var(--water); }
+    .role-tag.validator { background: var(--teal-soft); color: var(--healthy); }
+    .role-tag.admin { background: #ece8fb; color: #5b4bb7; }
+    .pay-tag { display: inline-block; padding: .15rem .6rem; border-radius: 99px; font-size: .78rem; font-weight: 700; }
+    .pay-tag.lunas { background: var(--teal-soft); color: var(--healthy); }
+    .pay-tag.menunggu { background: #fff4e0; color: var(--warning); }
+    .pay-tag.gagal, .pay-tag.dibatalkan { background: var(--sick-soft); color: var(--sick); }
+    .pay-tag.perlu_refund, .pay-tag.refund_diminta { background: #ffe9d6; color: #a14a00; }
+    .pay-tag.dikembalikan { background: var(--bg); color: var(--slate); }
+    .adm-peringatan { display: grid; gap: .6rem; margin-bottom: 1.25rem; }
+    .adm-peringatan:empty { display: none; }
+    .adm-peringatan button { all: unset; cursor: pointer; display: flex; gap: .75rem; align-items: center; padding: .8rem 1rem; border-radius: 14px; background: #fff4e0; color: #7a4a00; font-size: .92rem; }
+    .adm-peringatan button:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+    .adm-peringatan button.bahaya { background: var(--sick-soft); color: var(--sick); }
+    .adm-peringatan b { font-family: var(--font-display); }
+    .adm-peringatan span:last-child { margin-left: auto; font-weight: 700; white-space: nowrap; }
+    .pay-tag { white-space: nowrap; }
+    /* ---- Transaksi ---- */
+    .trx-ringkas { margin: 0 0 1.25rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .75rem; margin-bottom: 1.25rem; }
+    .trx-ringkas div { background: var(--bg); border-radius: 14px; padding: .85rem 1rem; }
+    .trx-ringkas dt { color: var(--slate); font-size: .82rem; }
+    .trx-ringkas dd { margin: .15rem 0 0; font-family: var(--font-display); font-size: 1.35rem; color: var(--navy); font-variant-numeric: tabular-nums; }
+    .trx-ringkas .perhatian { background: #ffe9d6; }
+    .trx-ringkas .perhatian dd { color: #a14a00; }
+    .trx-chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .9rem; }
+    .trx-chips button { border: 1.5px solid var(--line); background: var(--surface); color: var(--navy); border-radius: 99px; padding: .4rem .85rem; font: inherit; font-size: .88rem; font-weight: 600; cursor: pointer; }
+    .trx-chips button span { margin-left: .35rem; color: var(--slate); font-weight: 700; }
+    .trx-chips button[aria-checked="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .trx-chips button[aria-checked="true"] span { color: #fff; opacity: .8; }
+    .trx-chips button.penting:not([aria-checked="true"]) { border-color: #f0b27a; color: #a14a00; }
+    .trx-cari { margin-bottom: 1rem; }
+    .trx-cari input { width: 100%; max-width: 420px; }
+    .trx-tgl { font-size: .8rem; font-weight: 700; color: var(--slate); text-transform: uppercase; letter-spacing: .04em; margin: 1rem 0 .4rem; }
+    .trx-tgl:first-child { margin-top: 0; }
+    .trx-item { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: grid; grid-template-columns: 2.4rem minmax(0, 1fr) auto auto 1.2rem; gap: .9rem; align-items: center; padding: .75rem .9rem; border-radius: 14px; border: 1px solid transparent; }
+    .trx-item + .trx-item { border-top-color: var(--line); border-top-left-radius: 0; border-top-right-radius: 0; }
+    .trx-item:hover { background: var(--bg); }
+    .trx-item:focus-visible { outline: 2px solid var(--navy); outline-offset: 1px; }
+    .trx-item.perlu { background: #fff6ee; border-color: #f6d2b0; border-radius: 14px; margin: .25rem 0; }
+    .trx-av { width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--teal-soft); color: var(--navy); display: grid; place-items: center; font-weight: 800; }
+    .trx-siapa strong { display: block; color: var(--navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .trx-siapa small { display: block; color: var(--slate); font-size: .82rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .trx-uang { text-align: right; font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .trx-uang small { display: block; font-weight: 400; color: var(--slate); font-size: .8rem; }
+    .trx-panah { color: var(--slate); }
+    .trx-lagi { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 1rem; }
+    .trx-catatan { margin-top: 1rem; font-size: .85rem; }
+    .trx-dl { display: grid; grid-template-columns: 8rem 1fr; gap: .45rem 1rem; margin: .5rem 0 1rem; font-size: .92rem; }
+    .trx-dl dt { color: var(--slate); }
+    .trx-dl dd { margin: 0; overflow-wrap: anywhere; }
+    .trx-aksi { display: flex; flex-wrap: wrap; gap: .5rem; padding: .9rem 1rem; border-radius: 14px; background: #fff6ee; margin-bottom: 1rem; }
+    .trx-aksi p { flex-basis: 100%; margin: 0 0 .25rem; font-size: .88rem; color: #7a4a00; }
+    .trx-sub { font-size: .95rem; margin: .5rem 0; }
+    @media (max-width: 640px) {
+      .trx-item { grid-template-columns: minmax(0, 1fr) auto; gap: .35rem .75rem; }
+      .trx-av, .trx-panah { display: none; }
+      .trx-item .pay-tag { grid-column: 1; justify-self: start; }
+      .trx-item .trx-uang { grid-row: 1 / span 2; grid-column: 2; }
+    }
+    .adm-tindak { display: flex; gap: .3rem .8rem; flex-wrap: wrap; align-items: center; }
+    .jejak { list-style: none; margin: 0; padding: 0; display: grid; gap: .1rem; }
+    .jejak li { display: grid; grid-template-columns: 8.5rem 1fr; gap: .75rem; padding: .6rem 0; border-bottom: 1px solid var(--line); font-size: .9rem; }
+    .jejak li:last-child { border-bottom: 0; }
+    .jejak time { color: var(--slate); font-variant-numeric: tabular-nums; font-size: .82rem; }
+    .jejak small { display: block; color: var(--slate); }
+    .adm-dialog.kecil { width: min(560px, calc(100vw - 2rem)); }
+    .versi-item { display: flex; justify-content: space-between; gap: 1rem; align-items: center; padding: .6rem 0; border-bottom: 1px solid var(--line); font-size: .9rem; }
+    .versi-item:last-child { border-bottom: 0; }
+    .adm-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0 1rem; background: var(--bg); border-radius: var(--radius); padding: 1.25rem 1.25rem .25rem; margin-bottom: 1.25rem; }
+    .adm-form .actions { grid-column: 1 / -1; display: flex; gap: .75rem; align-items: center; margin-bottom: 1rem; }
+    .adm-empty { text-align: center; color: var(--slate); padding: 2rem 1rem; }
+    .adm-sum { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 1.25rem; color: var(--slate); font-size: .92rem; }
+    .adm-sum strong { color: var(--navy); font-family: var(--font-display); font-size: 1.15rem; }
+    .adm-form .full { grid-column: 1 / -1; }
+    .adm-form h3 { font-size: 1.1rem; margin-bottom: .75rem; }
+    .adm-form .hint { font-size: .8rem; color: var(--slate); font-weight: 400; }
+    .adm-form textarea { min-height: 96px; }
+    .adm-form input[type="file"] { border: 0; padding: .3rem 0; }
+    .scan-tag { display: inline-block; padding: .15rem .6rem; border-radius: 99px; font-size: .78rem; font-weight: 700; }
+    .scan-tag.ya { background: var(--teal-soft); color: var(--healthy); }
+    .scan-tag.tidak { background: var(--bg); color: var(--slate); }
+    @media (max-width: 720px) { .adm-tabs { grid-template-columns: repeat(2, 1fr); border-radius: 20px; } }
+    @media (max-width: 640px) { .adm-input { min-width: 0; width: 100%; } .adm-panel { padding: 1rem; } }
+  </style>
+</head>
+<body data-role="validator" data-dash="admin:beranda">
+
+  <!-- Navbar admin -->
+  <header class="navbar navbar-validator">
+    <div class="container">
+      <a href="/admin" class="brand">
+        <img src="/asset/image/icon.png" alt="">
+        <b>Si<span>Gura</span></b>
+        <small class="brand-tag">Super admin</small>
+      </a>
+      <button class="nav-toggle" aria-label="Buka menu" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a href="/admin" class="active">Panel admin</a></li>
+        <li><a href="/konten">Konten web</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <div class="container adm-body">
+      <div class="tabs adm-tabs" role="tablist" id="adm-tabs">
+        <button class="active" data-tab="beranda" role="tab">Beranda</button>
+        <button data-tab="pengguna" role="tab">Pengguna <span id="c-pengguna">0</span></button>
+        <button data-tab="pemeriksaan" role="tab">Pemeriksaan <span id="c-pemeriksaan">0</span></button>
+        <button data-tab="transaksi" role="tab">Transaksi <span id="c-transaksi">0</span></button>
+        <button data-tab="penyakit" role="tab">Penyakit <span id="c-penyakit">0</span></button>
+        <button data-tab="aktivitas" role="tab">Aktivitas</button>
+      </div>
+
+      <!-- Beranda (dasbor ringkasan) -->
+      <section class="adm-beranda" data-panel="beranda">
+        <div class="db-sapa">
+          <div>
+            <p class="db-sapa-kecil" id="adm-greet">Selamat datang</p>
+            <h2>Ringkasan SiGura</h2>
+            <p class="muted" id="adm-model"></p>
+          </div>
+          <div class="db-sapa-aksi">
+            <a href="/konten" class="btn btn-ghost btn-sm">Ubah konten web</a>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-db-ahli">+ Tambah akun ahli</button>
+          </div>
+        </div>
+        <div class="adm-peringatan" id="adm-peringatan" aria-live="polite"></div>
+        <dl class="db-kpi">
+          <div class="kpi-a"><dt>Pembudidaya terdaftar</dt><dd id="st-pembudidaya">0</dd><small id="kpi-user"></small></div>
+          <div class="kpi-b"><dt>Total scan</dt><dd id="st-pemeriksaan">0</dd><small id="kpi-scan"></small></div>
+          <div class="kpi-c"><dt>Konsultasi menunggu</dt><dd id="st-menunggu">0</dd><small id="kpi-konsul"></small></div>
+          <div class="kpi-d"><dt>Total pendapatan</dt><dd id="st-pendapatan">Rp0</dd><small id="kpi-uang"></small></div>
+        </dl>
+        <div class="db-grid">
+          <div class="db-kartu db-lebar">
+            <div class="db-kartu-kepala">
+              <h3>14 hari terakhir</h3>
+              <div class="db-seg" id="db-seg" role="group" aria-label="Data grafik">
+                <button type="button" data-seri="scan" aria-pressed="true">Scan</button>
+                <button type="button" data-seri="pendapatan" aria-pressed="false">Pendapatan</button>
+              </div>
+            </div>
+            <div class="db-grafik" id="db-grafik" role="img" aria-label="Grafik 14 hari terakhir"></div>
+          </div>
+          <div class="db-kartu">
+            <div class="db-kartu-kepala"><h3>Hasil scan</h3></div>
+            <div id="db-hasil" class="db-hasil"></div>
+          </div>
+          <div class="db-kartu">
+            <div class="db-kartu-kepala"><h3>Transaksi terbaru</h3><a href="#transaksi" class="link-btn">Lihat semua</a></div>
+            <div id="db-trx" class="db-daftar"></div>
+          </div>
+          <div class="db-kartu">
+            <div class="db-kartu-kepala"><h3>Pengguna baru</h3><a href="#pengguna" class="link-btn">Lihat semua</a></div>
+            <div id="db-user" class="db-daftar"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pengguna -->
+      <section class="adm-panel hidden" data-panel="pengguna">
+        <div class="adm-toolbar">
+          <div class="left">
+            <label for="q-user" class="visually-hidden">Cari pengguna</label>
+            <input type="search" id="q-user" class="adm-input" placeholder="Cari nama atau email">
+            <label for="f-role" class="visually-hidden">Filter role</label>
+            <select id="f-role" class="adm-select">
+              <option value="">Semua role</option>
+              <option value="pembudidaya">Pembudidaya</option>
+              <option value="validator">Validator</option>
+              <option value="admin">Super admin</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-tambah">Tambah akun</button>
+        </div>
+
+        <form id="form-tambah" class="adm-form hidden" novalidate>
+          <div class="field"><label for="u-nama">Nama</label><input id="u-nama" required></div>
+          <div class="field"><label for="u-email">Email</label><input id="u-email" type="email" required autocomplete="off"></div>
+          <div class="field"><label for="u-pass">Kata sandi</label><input id="u-pass" type="password" minlength="8" required autocomplete="new-password" placeholder="Minimal 8 karakter"></div>
+          <div class="field">
+            <label for="u-role">Role</label>
+            <select id="u-role">
+              <option value="validator">Validator</option>
+              <option value="admin">Super admin</option>
+              <option value="pembudidaya">Pembudidaya</option>
+            </select>
+          </div>
+          <div class="field"><label for="u-lokasi">Lokasi / wilayah kerja (opsional)</label><input id="u-lokasi"></div>
+          <div class="field" id="u-spes-wrap"><label for="u-spes">Keahlian (tampil ke pembudidaya)</label><input id="u-spes" maxlength="100" placeholder="Dokter hewan, spesialis kesehatan ikan"></div>
+          <div class="actions">
+            <button type="submit" class="btn btn-primary btn-sm">Simpan akun</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-batal">Batal</button>
+            <div id="form-msg"></div>
+          </div>
+        </form>
+
+        <div class="adm-table-wrap">
+          <table class="adm-table">
+            <thead><tr><th>Nama</th><th>Email</th><th>Role</th><th>Scan</th><th>Validasi</th><th>Terdaftar</th><th></th></tr></thead>
+            <tbody id="tb-pengguna"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Pemeriksaan -->
+      <section class="adm-panel hidden" data-panel="pemeriksaan">
+        <!-- Filter hasil model: klik chip -->
+        <div class="trx-chips" role="radiogroup" aria-label="Filter hasil model" id="scan-chips"></div>
+        <div class="flt-bar">
+          <label for="q-scan" class="visually-hidden">Cari pemeriksaan</label>
+          <input type="search" id="q-scan" class="adm-input" placeholder="Cari nama atau email">
+          <label for="f-konsul" class="visually-hidden">Filter konsultasi</label>
+          <select id="f-konsul" class="adm-select">
+            <option value="">Semua konsultasi</option><option value="tanpa">Tanpa Tanya ahli</option>
+            <option value="menunggu_bayar">Belum bayar</option><option value="menunggu">Menunggu validator</option>
+            <option value="selesai">Selesai dijawab</option><option value="koreksi">Dikoreksi ahli</option>
+            <option value="refund">Refund / dibatalkan</option>
+          </select>
+          <label for="f-waktu-scan" class="visually-hidden">Filter waktu</label>
+          <select id="f-waktu-scan" class="adm-select"><option value="">Semua waktu</option><option value="hari">Hari ini</option><option value="7">7 hari terakhir</option><option value="30">30 hari terakhir</option><option value="bulan">Bulan ini</option></select>
+          <span class="flt-info" id="scan-info"></span>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-ekspor" title="Foto beserta diagnosis ahli, untuk melatih ulang model">Unduh data koreksi (CSV)</button>
+        </div>
+        <div class="adm-table-wrap">
+          <table class="adm-table">
+            <thead><tr><th>Foto</th><th>Pengguna</th><th>Hasil model</th><th>Keyakinan</th><th>Tanggal</th><th>Konsultasi</th><th>Diagnosis validator</th></tr></thead>
+            <tbody id="tb-pemeriksaan"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Transaksi -->
+      <section class="adm-panel hidden" data-panel="transaksi">
+        <!-- Ringkasan uang -->
+        <dl class="trx-ringkas" id="trx-ringkas"></dl>
+
+        <!-- Filter status: klik chip -->
+        <div class="trx-chips" role="radiogroup" aria-label="Filter status transaksi" id="trx-chips"></div>
+
+        <div class="flt-bar">
+          <label for="q-trx" class="visually-hidden">Cari transaksi</label>
+          <input type="search" id="q-trx" class="adm-input" placeholder="Cari nama, email, atau kode transaksi">
+          <label for="f-metode" class="visually-hidden">Filter metode</label>
+          <select id="f-metode" class="adm-select"><option value="">Semua metode</option></select>
+          <label for="f-waktu-trx" class="visually-hidden">Filter waktu</label>
+          <select id="f-waktu-trx" class="adm-select"><option value="">Semua waktu</option><option value="hari">Hari ini</option><option value="7">7 hari terakhir</option><option value="30">30 hari terakhir</option><option value="bulan">Bulan ini</option></select>
+        </div>
+
+        <div class="trx-list" id="trx-list"></div>
+        <div class="trx-lagi" id="trx-lagi" hidden>
+          <p class="muted" id="trx-info"></p>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-trx-lagi">Tampilkan 20 lagi</button>
+        </div>
+        <p class="trx-catatan muted">Klik transaksi untuk melihat detail, riwayat, dan tombol pengembalian dana.</p>
+      </section>
+
+      <!-- Aktivitas -->
+      <section class="adm-panel hidden" data-panel="aktivitas">
+        <div class="adm-toolbar">
+          <div class="left">
+            <label for="q-akt" class="visually-hidden">Cari aktivitas</label>
+            <input type="search" id="q-akt" class="adm-input" placeholder="Cari nama, kode, atau jenis aktivitas">
+          </div>
+          <p class="muted" style="font-size:.85rem">300 aktivitas terakhir</p>
+        </div>
+        <div class="adm-table-wrap">
+          <table class="adm-table">
+            <thead><tr><th>Waktu</th><th>Oleh</th><th>Aktivitas</th><th>Keterangan</th></tr></thead>
+            <tbody id="tb-aktivitas"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Data penyakit -->
+      <section class="adm-panel hidden" data-panel="penyakit">
+        <div class="adm-toolbar">
+          <p class="muted" style="max-width:40em">Data ini tampil di halaman Penyakit, halaman hasil scan, dan pilihan diagnosis validator. Kondisi yang dideteksi model (sehat, jamur, parasit) bisa diubah isinya tapi tidak bisa dihapus.</p>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-tambah-penyakit">Tambah penyakit</button>
+        </div>
+
+
+        <div class="adm-table-wrap">
+          <table class="adm-table">
+            <thead><tr><th>Nama penyakit</th><th>Kategori</th><th>Deteksi scan</th><th>Isi</th><th></th></tr></thead>
+            <tbody id="tb-penyakit"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Form tambah / ubah penyakit -->
+  <dialog id="dlg-penyakit" class="adm-dialog" aria-labelledby="fp-judul">
+    <form id="form-penyakit" novalidate>
+      <header class="adm-dialog-head">
+        <div>
+          <h2 id="fp-judul">Tambah penyakit</h2>
+          <p class="muted" id="fp-sub">Isi yang bertanda * wajib diisi.</p>
+        </div>
+        <button type="button" class="notif-tutup" id="fp-x" aria-label="Tutup">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>
+        </button>
+      </header>
+
+      <div class="adm-dialog-body">
+        <section class="fp-bagian">
+          <h3>Info dasar</h3>
+          <div class="fp-grid">
+            <div class="field"><label for="fp-nama">Nama penyakit *</label><input id="fp-nama" required placeholder="Misalnya: Streptococcosis"></div>
+            <div class="field">
+              <label for="fp-kategori">Kategori</label>
+              <input id="fp-kategori" list="fp-kategori-list" placeholder="Bakteri / Jamur / Parasit / Virus">
+              <datalist id="fp-kategori-list"><option>Bakteri</option><option>Jamur</option><option>Parasit</option><option>Virus</option><option>Lainnya</option></datalist>
+            </div>
+            <div class="field fp-full"><label for="fp-latin">Nama ilmiah / penyebab</label><input id="fp-latin" placeholder="Misalnya: Streptococcus agalactiae"></div>
+            <div class="field fp-full"><label for="fp-ringkasan">Ringkasan</label><textarea id="fp-ringkasan" rows="3" placeholder="Penjelasan singkat yang tampil di kartu penyakit"></textarea></div>
+          </div>
+        </section>
+
+        <section class="fp-bagian">
+          <h3>Gejala dan penyebab</h3>
+          <div class="fp-grid fp-tumpuk">
+            <div class="field"><span class="fp-label">Gejala</span><div id="fp-gejala"></div></div>
+            <div class="field"><span class="fp-label">Penyebab</span><div id="fp-penyebab"></div></div>
+          </div>
+        </section>
+
+        <section class="fp-bagian">
+          <h3>Pencegahan dan penanganan</h3>
+          <div class="fp-grid fp-tumpuk">
+            <div class="field"><span class="fp-label">Pencegahan</span><div id="fp-pencegahan"></div></div>
+            <div class="field"><span class="fp-label">Penanganan umum *</span><div id="fp-penanganan"></div></div>
+          </div>
+        </section>
+
+        <section class="fp-bagian">
+          <h3>Jenis penyakit dalam kelompok ini <span class="hint">(opsional)</span></h3>
+          <p class="muted fp-info">Misalnya kelompok "Infeksi jamur" berisi Saprolegniasis, Borok merah, dan lainnya. Tampil di halaman hasil scan.</p>
+          <div id="fp-jenis"></div>
+        </section>
+      </div>
+
+      <footer class="adm-dialog-foot">
+        <div id="fp-msg"></div>
+        <button type="button" class="link-btn" id="fp-versi" hidden>Riwayat versi</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="fp-batal">Batal</button>
+        <button type="submit" class="btn btn-primary btn-sm" id="fp-simpan">Simpan</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Dialog umum: jejak transaksi / riwayat versi -->
+  <dialog id="dlg-info" class="adm-dialog kecil" aria-labelledby="di-judul">
+    <header class="adm-dialog-head">
+      <div><h2 id="di-judul">Jejak transaksi</h2><p class="muted" id="di-sub"></p></div>
+      <button type="button" class="notif-tutup" id="di-x" aria-label="Tutup">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+    <div class="adm-dialog-body" id="di-isi"></div>
+  </dialog>
+
+  <!-- Dialog pengembalian dana -->
+  <dialog id="dlg-refund" class="adm-dialog kecil" aria-labelledby="dr-judul">
+    <form id="form-refund" novalidate>
+      <header class="adm-dialog-head">
+        <div><h2 id="dr-judul">Tandai dana dikembalikan</h2><p class="muted" id="dr-sub"></p></div>
+      </header>
+      <div class="adm-dialog-body">
+        <div class="field">
+          <label for="dr-catatan" id="dr-label">Keterangan pengembalian *</label>
+          <textarea id="dr-catatan" rows="3" maxlength="300" placeholder="Misalnya: Transfer BCA 1234567890, ref. TRX-88231, 15 Nov 2026"></textarea>
+        </div>
+        <p class="muted" style="font-size:.85rem" id="dr-info">Keterangan ini dikirim ke email pengguna sebagai bukti.</p>
+      </div>
+      <footer class="adm-dialog-foot">
+        <div id="dr-msg"></div>
+        <button type="button" class="btn btn-ghost btn-sm" id="dr-batal">Batal</button>
+        <button type="submit" class="btn btn-primary btn-sm" id="dr-simpan">Simpan</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script src="/asset/js/api.js"></script>
+  <script src="/asset/js/dash.js"></script>
+  <script src="/asset/js/main.js"></script>
+  <script src="/api/penyakit.js"></script>
+  <script src="/asset/js/data.js"></script>
+  <script src="/asset/js/editor-daftar.js"></script>
+  <script src="/asset/js/sandi.js"></script>
+  <script src="/asset/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+# Systemd service: SiGura jalan otomatis di latar belakang & hidup lagi kalau server restart.
+# Pasang:  sudo cp deploy/sigura.service /etc/systemd/system/
+#          sudo systemctl daemon-reload && sudo systemctl enable --now sigura
+[Unit]
+Description=SiGura (Flask + gunicorn)
+After=network.target
+
+[Service]
+User=sigura
+WorkingDirectory=/home/sigura/sigura-main/backend
+EnvironmentFile=/home/sigura/sigura-main/deploy/.env
+# 1 worker: 3 model Keras dimuat per worker (butuh ~1,5-2 GB RAM). timeout panjang untuk memuat model.
+ExecStart=/home/sigura/sigura-main/backend/venv/bin/gunicorn -w 1 --threads 4 --timeout 180 -b 127.0.0.1:5000 app:app
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

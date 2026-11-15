@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SiGura | Cek Kesehatan Ikan Gurame</title>
+  <link rel="icon" href="/asset/image/icon.png">
+  <meta name="theme-color" content="#0b2540">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/asset/image/apple-touch-icon.png">
+  <meta name="description" content="SiGura mendeteksi penyakit ikan gurame (sehat, infeksi jamur, serangan parasit) dari satu foto, lengkap dengan saran penanganan dan konsultasi ahli.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SiGura">
+  <meta property="og:title" content="SiGura | Cek Kesehatan Ikan Gurame">
+  <meta property="og:description" content="SiGura mendeteksi penyakit ikan gurame (sehat, infeksi jamur, serangan parasit) dari satu foto, lengkap dengan saran penanganan dan konsultasi ahli.">
+  <meta property="og:url" content="%%SITUS%%%%ALAMAT%%">
+  <meta property="og:image" content="%%SITUS%%/asset/image/og-sigura.jpg">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="%%SITUS%%%%ALAMAT%%">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/asset/css/style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container">
+      <a href="/" class="brand">
+        <img src="/asset/image/icon.png" alt="">
+        <b>Si<span>Gura</span></b>
+      </a>
+      <button class="nav-toggle" aria-label="Buka menu" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a href="/" class="active">Beranda</a></li>
+        <li><a href="/scan">Scan</a></li>
+        <li><a href="/riwayat">Riwayat</a></li>
+        <li><a href="/penyakit">Penyakit</a></li>
+        <li><a href="/tentang">Tentang</a></li>
+        <li><a href="/masuk" class="btn btn-outline">Masuk</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="home-hero" data-konten-bagian="Bagian atas (hero)">
+      <div class="container home-hero-grid">
+        <div class="home-hero-text">
+          <h1 data-konten="beranda.hero.judul" data-label="Judul utama">Satu foto, langsung tahu kondisi gurame Anda!</h1>
+          <p class="lead" data-konten="beranda.hero.teks" data-label="Teks di bawah judul">SiGura menganalisis foto ikan Anda untuk mendeteksi apakah gurame dalam kondisi sehat atau menunjukkan tanda penyakit, lengkap dengan rekomendasi penanganan awal.</p>
+          <div class="hero-actions">
+            <a href="/scan" class="btn btn-primary btn-lg" data-konten="beranda.hero.tombol1" data-label="Tombol utama">Scan foto gurame</a>
+            <a href="/penyakit" class="btn btn-light btn-lg" data-konten="beranda.hero.tombol2" data-label="Tombol kedua">Lihat daftar penyakit</a>
+          </div>
+          <p class="hero-note" data-konten="beranda.hero.catatan" data-label="Catatan kecil">Mendeteksi tiga kondisi: sehat, infeksi jamur, dan serangan parasit.</p>
+        </div>
+
+        <!-- Mockup HP: foto bergeser + hasil berubah -->
+        <div class="phone-wrap">
+          <div class="phone" aria-hidden="true">
+            <div class="phone-screen">
+              <div class="phone-notch"></div>
+              <div class="phone-top">
+                <img src="/asset/image/icon.png" alt="">
+                <span>Scan gurame</span>
+              </div>
+
+              <div class="phone-view">
+                <div class="frame phone-frame">
+                  <div class="frame-b"></div>
+                  <div class="slider">
+                    <div class="slider-track" id="slider-track">
+                      <img src="/asset/image/guramesehat.jpg" alt=""
+                           data-status="sehat" data-label="Sehat" data-conf="94">
+                      <img src="/asset/image/guramesakit.jpg" alt=""
+                           data-status="sakit" data-label="Infeksi jamur" data-conf="87">
+                    </div>
+                  </div>
+                  <div class="scan-line"></div>
+                </div>
+              </div>
+
+              <div class="phone-sheet result-chip" id="demo-chip">
+                <div class="sheet-row">
+                  <div class="dot" id="demo-dot">✓</div>
+                  <div>
+                    <strong id="demo-label">Sehat</strong>
+                    <small id="demo-conf">Keyakinan model 94%</small>
+                  </div>
+                </div>
+                <div class="bar sheet-bar"><span id="demo-bar" style="width:94%"></span></div>
+              </div>
+            </div>
+          </div>
+          <div class="slide-dots" id="slider-dots" aria-label="Contoh hasil scan"></div>
+        </div>
+      </div>
+
+      <svg class="hero-wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 50 C 240 10, 480 90, 720 50 S 1200 10, 1440 50 L1440 90 L0 90 Z"></path>
+      </svg>
+    </section>
+
+    <!-- ================= CARA PAKAI ================= -->
+    <section class="home-section" data-konten-bagian="Cara pakai">
+      <div class="container">
+        <div class="home-head">
+          <h2 data-konten="beranda.langkah.judul" data-label="Judul">Tiga langkah mudah, tanpa alat khusus</h2>
+          <p data-konten="beranda.langkah.teks" data-label="Teks">Cukup gunakan kamera ponsel. Hasil analisis tersedia dalam hitungan detik.</p>
+        </div>
+        <ol class="home-steps" data-konten="beranda.langkah.daftar" data-konten-tipe="daftar" data-label="Daftar langkah">
+          <li data-format="Judul langkah | Penjelasan">
+            <span class="step-num" data-nomor>1</span>
+            <h3 data-bagian="0">Foto ikan dari samping</h3>
+            <p data-bagian="1">Pastikan seluruh tubuh gurame, dari kepala hingga ekor, terlihat jelas di tempat yang terang.</p>
+          </li>
+          <li>
+            <span class="step-num" data-nomor>2</span>
+            <h3 data-bagian="0">Unggah foto di halaman Scan</h3>
+            <p data-bagian="1">Ambil foto langsung dengan kamera atau pilih dari galeri.</p>
+          </li>
+          <li>
+            <span class="step-num" data-nomor>3</span>
+            <h3 data-bagian="0">Tinjau hasil dan rekomendasinya</h3>
+            <p data-bagian="1">Lihat status kesehatan ikan, tingkat keyakinan model, dan langkah penanganan awal.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= PENYAKIT ================= -->
+    <section class="home-section home-section-white" data-konten-bagian="Kondisi yang dikenali">
+      <div class="container home-split">
+        <div class="home-head home-sticky">
+          <h2 data-konten="beranda.kondisi.judul" data-label="Judul">Kondisi yang dapat dideteksi</h2>
+          <p data-konten="beranda.kondisi.teks" data-label="Teks">Model dilatih untuk membedakan ikan sehat, infeksi jamur, dan serangan parasit pada gurame budidaya.</p>
+          <a href="/penyakit" class="btn btn-outline">Lihat ensiklopedia penyakit</a>
+        </div>
+        <ul class="home-diseases">
+          <li>
+            <div class="home-kondisi">
+              <h3 data-konten="beranda.kondisi.parasit_judul" data-label="Kartu parasit: judul">Serangan parasit</h3>
+              <p data-konten="beranda.kondisi.parasit_teks" data-label="Kartu parasit: teks">Termasuk white spot (bintik putih), kutu ikan, trichodina, dan cacing insang yang menempel di kulit atau insang.</p>
+            </div>
+          </li>
+          <li>
+            <div class="home-kondisi">
+              <h3 data-konten="beranda.kondisi.jamur_judul" data-label="Kartu jamur: judul">Infeksi jamur</h3>
+              <p data-konten="beranda.kondisi.jamur_teks" data-label="Kartu jamur: teks">Termasuk saprolegniasis (lapisan putih seperti kapas), borok merah (EUS), dan busuk insang jamur.</p>
+            </div>
+          </li>
+          <li>
+            <div class="home-kondisi">
+              <h3 data-konten="beranda.kondisi.sehat_judul" data-label="Kartu sehat: judul">Sehat</h3>
+              <p data-konten="beranda.kondisi.sehat_teks" data-label="Kartu sehat: teks">Tidak ada tanda infeksi. Warna tubuh, sirip, dan kulit ikan terlihat normal.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= KONSULTASI ================= -->
+    <section class="home-section" data-konten-bagian="Konsultasi">
+      <div class="container home-split home-konsul">
+        <div class="home-head">
+          <h2 data-konten="beranda.konsul.judul" data-label="Judul">Ragu dengan hasil scan? Tanya ahli.</h2>
+          <p data-konten="beranda.konsul.teks" data-label="Teks">Setelah scan, pilih Tanya ahli untuk mengirim foto dan catatan kondisi ikan ke ahli kesehatan ikan. Ahli menjawab maksimal 24 jam dengan diagnosis, tingkat keparahan, dan saran penanganan.</p>
+          <div class="ahli-blok">
+            <p class="ahli-blok-judul">Ahli yang akan menjawab</p>
+            <ul class="ahli-list" data-ahli-list data-ahli-ringkas="1"></ul>
+          </div>
+        </div>
+
+        <!-- Contoh jawaban ahli -->
+        <div class="konsul-mock" aria-hidden="true">
+          <div class="mock-head">
+            <span class="pill pill-sick">Ahli: Infeksi jamur</span>
+            <span class="new-tag">Baru</span>
+          </div>
+          <dl class="konsul-dl">
+            <dt>Keparahan</dt><dd>Sedang</dd>
+            <dt>Dijawab oleh</dt><dd>Ahli kesehatan ikan</dd>
+          </dl>
+          <div class="validator-msg">1. Pisahkan ikan yang sakit ke wadah karantina.
+2. Ganti sebagian air kolam dan kurangi pakan sementara.
+3. Rendam dengan larutan garam ikan sesuai dosis anjuran.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TIPS + AJAKAN ================= -->
+    <section class="home-tips" data-konten-bagian="Tips dan ajakan">
+      <div class="container">
+        <div class="home-head">
+          <h2 data-konten="beranda.tips.judul" data-label="Judul tips">Tips agar hasil scan akurat</h2>
+        </div>
+        <ul class="tips-kartu" data-konten="beranda.tips.daftar" data-konten-tipe="daftar" data-label="Daftar tips">
+          <li data-format="Tips">Ambil foto di tempat terang, hindari bayangan dan pantulan air.</li>
+          <li>Posisikan ikan menyamping dan memenuhi sebagian besar bingkai.</li>
+          <li>Pastikan foto fokus, tidak buram atau goyang.</li>
+          <li>Satu foto untuk satu ikan.</li>
+        </ul>
+
+        <div class="cta-banner">
+          <div>
+            <p class="cta-banner-judul" data-konten="beranda.ajakan.teks" data-label="Teks ajakan">Siap memeriksa kesehatan gurame Anda?</p>
+            <small data-konten="beranda.ajakan.catatan" data-label="Catatan kecil">Hasil SiGura adalah deteksi awal, bukan diagnosis pasti.</small>
+          </div>
+          <a href="/scan" class="btn btn-light-solid btn-lg" data-konten="beranda.ajakan.tombol" data-label="Tombol ajakan">Scan foto gurame</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" data-konten-bagian="Umum (semua halaman)">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="brand"><img src="/asset/image/icon.png" alt=""><b>Si<span>Gura</span></b></a>
+        <p>Deteksi awal kesehatan gurame dari satu foto, lengkap dengan saran penanganan dan konsultasi bersama ahli kesehatan ikan.</p>
+      </div>
+      <nav class="footer-kolom" aria-label="Fitur">
+        <h3>Fitur</h3>
+        <ul>
+          <li><a href="/scan">Scan foto</a></li>
+          <li><a href="/penyakit">Ensiklopedia penyakit</a></li>
+          <li><a href="/riwayat">Riwayat scan</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-kolom" aria-label="Informasi">
+        <h3>Informasi</h3>
+        <ul>
+          <li><a href="/tentang">Tentang SiGura</a></li>
+          <li><a href="/tentang#faq">Pertanyaan umum</a></li>
+          <li><a href="/?panduan=1">Panduan penggunaan</a></li>
+        </ul>
+      </nav>
+      <div class="footer-kolom footer-catatan">
+        <h3>Perlu diingat</h3>
+        <p>Hasil scan adalah deteksi awal, bukan diagnosis pasti. Untuk kasus berat, hubungi dokter hewan atau dinas perikanan setempat.</p>
+      </div>
+    </div>
+    <div class="footer-bawah">
+      <div class="container">
+        <p class="footer-copy" data-konten="umum.footer" data-label="Teks hak cipta di footer">© 2026 SiGura, Sistem Informasi Gurame.</p>
+        <p class="footer-legal"><a href="/privasi">Kebijakan privasi</a><a href="/ketentuan">Syarat dan ketentuan</a></p>
+        <p>Untuk pembudidaya gurame Indonesia</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/asset/js/api.js"></script>
+  <script src="/asset/js/main.js"></script>
+  <script src="/api/konten.js"></script>
+  <script src="/asset/js/konten.js"></script>
+  <script src="/asset/js/ahli.js"></script>
+  <script src="/asset/js/beranda-anim.js"></script>
+  <script src="/asset/js/panduan.js"></script>
+</body>
+</html>

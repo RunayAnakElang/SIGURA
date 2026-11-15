@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Riwayat Scan | SiGura</title>
+  <link rel="icon" href="/asset/image/icon.png">
+  <meta name="theme-color" content="#0b2540">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/asset/image/apple-touch-icon.png">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/asset/css/style.css?v=20261001">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container">
+      <a href="/" class="brand">
+        <img src="/asset/image/icon.png" alt="">
+        <b>Si<span>Gura</span></b>
+      </a>
+      <button class="nav-toggle" aria-label="Buka menu" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a href="/">Beranda</a></li>
+        <li><a href="/scan">Scan</a></li>
+        <li><a href="/riwayat" class="active">Riwayat</a></li>
+        <li><a href="/penyakit">Penyakit</a></li>
+        <li><a href="/tentang">Tentang</a></li>
+        <li><a href="/masuk" class="btn btn-outline">Masuk</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="hist-hero">
+      <div class="container">
+        <div class="hist-hero-atas">
+          <div>
+            <h1>Riwayat scan</h1>
+            <p>Seluruh hasil scan dan jawaban ahli tersimpan di akun Anda.</p>
+          </div>
+          <a href="/scan" class="btn btn-primary hist-scan-baru">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l1.5-2h5L16 6h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><circle cx="12" cy="13" r="3.5"/></svg>
+            Scan baru
+          </a>
+        </div>
+        <dl class="hist-stats" id="hist-stats">
+          <div><dt>Total scan</dt><dd id="st-total">0</dd></div>
+          <div><dt>Sehat</dt><dd id="st-sehat">0</dd></div>
+          <div><dt>Terindikasi penyakit</dt><dd id="st-sakit">0</dd></div>
+          <div><dt>Menunggu ahli</dt><dd id="st-tunggu">0</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="container hist-body">
+      <!-- Hal yang perlu ditindaklanjuti (jawaban baru, pembayaran belum selesai) -->
+      <div id="hist-tindakan" class="hist-tindakan" hidden></div>
+
+      <div class="hist-toolbar" id="toolbar">
+        <div class="seg-filter" id="filter" role="radiogroup" aria-label="Filter riwayat"></div>
+        <div class="hist-tools">
+          <label for="sort" class="visually-hidden">Urutkan</label>
+          <select id="sort" class="hist-select">
+            <option value="baru">Terbaru</option>
+            <option value="lama">Terlama</option>
+          </select>
+          <button class="link-btn danger" id="btn-clear" type="button">Hapus semua</button>
+        </div>
+      </div>
+
+      <div id="history-list"></div>
+
+      <p id="filter-empty" class="hist-filter-empty hidden">Tidak ada riwayat untuk filter ini.</p>
+
+      <div id="empty" class="hist-kosong hidden">
+        <span class="hist-kosong-ikon" aria-hidden="true"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l1.5-2h5L16 6h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+        <h2>Belum ada riwayat</h2>
+        <p>Setiap foto yang Anda scan akan tercatat di sini beserta hasilnya dan jawaban ahli.</p>
+        <ol class="hist-kosong-langkah">
+          <li><strong>1</strong> Foto gurame dari samping</li>
+          <li><strong>2</strong> Lihat hasil dan saran penanganan</li>
+          <li><strong>3</strong> Hasil tersimpan otomatis di sini</li>
+        </ol>
+        <a href="/scan" class="btn btn-primary btn-lg">Scan foto pertama</a>
+      </div>
+    </div>
+
+    <div class="toast undo-toast hidden" id="undo-toast" role="status">
+      <p>Riwayat dihapus.</p>
+      <button type="button" class="btn btn-light-dark" id="btn-undo">Urungkan</button>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" data-konten-bagian="Umum (semua halaman)">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="brand"><img src="/asset/image/icon.png" alt=""><b>Si<span>Gura</span></b></a>
+        <p>Deteksi awal kesehatan gurame dari satu foto, lengkap dengan saran penanganan dan konsultasi bersama ahli kesehatan ikan.</p>
+      </div>
+      <nav class="footer-kolom" aria-label="Fitur">
+        <h3>Fitur</h3>
+        <ul>
+          <li><a href="/scan">Scan foto</a></li>
+          <li><a href="/penyakit">Ensiklopedia penyakit</a></li>
+          <li><a href="/riwayat">Riwayat scan</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-kolom" aria-label="Informasi">
+        <h3>Informasi</h3>
+        <ul>
+          <li><a href="/tentang">Tentang SiGura</a></li>
+          <li><a href="/tentang#faq">Pertanyaan umum</a></li>
+          <li><a href="/?panduan=1">Panduan penggunaan</a></li>
+        </ul>
+      </nav>
+      <div class="footer-kolom footer-catatan">
+        <h3>Perlu diingat</h3>
+        <p>Hasil scan adalah deteksi awal, bukan diagnosis pasti. Untuk kasus berat, hubungi dokter hewan atau dinas perikanan setempat.</p>
+      </div>
+    </div>
+    <div class="footer-bawah">
+      <div class="container">
+        <p class="footer-copy" data-konten="umum.footer" data-label="Teks hak cipta di footer">© 2026 SiGura, Sistem Informasi Gurame.</p>
+        <p class="footer-legal"><a href="/privasi">Kebijakan privasi</a><a href="/ketentuan">Syarat dan ketentuan</a></p>
+        <p>Untuk pembudidaya gurame Indonesia</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/asset/js/api.js"></script>
+  <script src="/asset/js/main.js"></script>
+  <script src="/api/penyakit.js"></script>
+  <script src="/asset/js/data.js"></script>
+  <script src="/api/konten.js"></script>
+  <script src="/asset/js/konten.js"></script>
+  <script src="/asset/js/riwayat.js"></script>
+  <script src="/asset/js/panduan.js"></script>
+</body>
+</html>

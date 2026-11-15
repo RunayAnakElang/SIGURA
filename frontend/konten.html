@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Konten web | SiGura</title>
+  <link rel="icon" href="/asset/image/icon.png">
+  <meta name="theme-color" content="#0b2540">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/asset/image/apple-touch-icon.png">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/asset/css/style.css">
+</head>
+<body data-role="validator" data-konten-editor="1" data-dash="admin:konten">
+
+  <header class="navbar navbar-validator">
+    <div class="container">
+      <a href="/admin" class="brand">
+        <img src="/asset/image/icon.png" alt="">
+        <b>Si<span>Gura</span></b>
+        <small class="brand-tag">Super admin</small>
+      </a>
+      <button class="nav-toggle" aria-label="Buka menu" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a href="/admin">Panel admin</a></li>
+        <li><a href="/konten" class="active">Konten web</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="kt">
+    <div class="container kt-atas">
+      <div>
+        <h1>Konten web</h1>
+        <p class="muted">Pilih halaman, buka bagian yang mau diubah, lalu lihat hasilnya langsung di pratinjau. Perubahan baru tampil ke pengunjung setelah Anda menekan <strong>Simpan</strong>.</p>
+        <button type="button" class="link-btn" id="kt-btn-versi">Riwayat perubahan</button>
+      </div>
+
+      <!-- 1. Pilih halaman -->
+      <p class="kt-langkah"><span>1</span> Pilih halaman</p>
+      <div class="kt-halaman" role="tablist" aria-label="Pilih halaman" id="kt-halaman">
+        <button type="button" role="tab" data-halaman="index" aria-selected="true">
+          <span class="kt-h-ikon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>
+          <span class="kt-h-teks"><strong>Beranda</strong><small>Halaman pertama yang dilihat pengunjung</small></span>
+          <span class="kt-h-tag" data-tag-halaman="index" hidden></span>
+        </button>
+        <button type="button" role="tab" data-halaman="tentang" aria-selected="false">
+          <span class="kt-h-ikon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></span>
+          <span class="kt-h-teks"><strong>Tentang</strong><small>Latar belakang, cara kerja, FAQ, dan tim</small></span>
+          <span class="kt-h-tag" data-tag-halaman="tentang" hidden></span>
+        </button>
+        <button type="button" role="tab" data-halaman="layanan" aria-selected="false">
+          <span class="kt-h-ikon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span>
+          <span class="kt-h-teks"><strong>Harga & layanan</strong><small>Tarif dan ketentuan konsultasi berbayar</small></span>
+          <span class="kt-h-tag" data-tag-halaman="layanan" hidden></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="container kt-kerja">
+      <!-- 2. Bagian-bagian halaman -->
+      <div class="kt-kiri">
+        <p class="kt-langkah"><span>2</span> Pilih bagian yang mau diubah</p>
+        <div id="kt-bagian"><p class="muted">Memuat…</p></div>
+      </div>
+
+      <!-- 3. Pratinjau -->
+      <aside class="kt-kanan" aria-label="Pratinjau">
+        <div class="kt-pv-bar">
+          <p class="kt-langkah"><span>3</span> Pratinjau langsung</p>
+          <div class="kt-pv-alat" id="kt-pv-alat">
+            <div class="kt-seg" role="group" aria-label="Ukuran layar">
+              <button type="button" data-layar="laptop" aria-pressed="true">Laptop</button>
+              <button type="button" data-layar="hp" aria-pressed="false">HP</button>
+            </div>
+            <a id="kt-buka" href="/" target="_blank" rel="noopener" class="kt-buka">Buka ↗</a>
+          </div>
+        </div>
+        <div class="kt-layar" id="kt-layar">
+          <iframe id="kt-frame" title="Pratinjau halaman" tabindex="-1"></iframe>
+        </div>
+        <!-- Pratinjau tab Harga & layanan -->
+        <div class="kt-pv-layanan" id="kt-pv-layanan" hidden>
+          <p class="muted">Seperti ini yang dilihat pengguna saat mengajukan validasi:</p>
+          <div class="kt-kartu">
+            <span class="pill pill-wait">Konsultasi lanjutan</span>
+            <h3>Validasi oleh ahli</h3>
+            <dl class="konsul-dl">
+              <dt>Biaya</dt><dd id="pv-tarif"></dd>
+              <dt>Estimasi</dt><dd id="pv-estimasi"></dd>
+            </dl>
+            <h4>Ketentuan layanan</h4>
+            <ul id="pv-ketentuan"></ul>
+          </div>
+        </div>
+        <p class="kt-pv-catatan" id="kt-pv-catatan">Kotak oranye menandai teks yang sedang Anda ubah.</p>
+      </aside>
+    </div>
+  </main>
+
+  <dialog id="kt-versi" class="adm-dialog kecil" aria-labelledby="kv-judul">
+    <header class="adm-dialog-head">
+      <div><h2 id="kv-judul">Riwayat perubahan</h2><p class="muted">Isi teks sebelum setiap penyimpanan. Pilih Pulihkan untuk mengembalikannya.</p></div>
+      <button type="button" class="notif-tutup" id="kv-x" aria-label="Tutup">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+    <div class="adm-dialog-body" id="kv-isi"></div>
+  </dialog>
+
+  <script src="/asset/js/api.js"></script>
+  <script src="/asset/js/dash.js"></script>
+  <script src="/asset/js/main.js"></script>
+  <script src="/asset/js/data.js"></script>
+  <script src="/asset/js/konten.js"></script>
+  <script src="/asset/js/editor-daftar.js"></script>
+  <script src="/asset/js/konten-admin.js"></script>
+</body>
+</html>

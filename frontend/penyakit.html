@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ensiklopedia Penyakit | SiGura</title>
+  <link rel="icon" href="/asset/image/icon.png">
+  <meta name="theme-color" content="#0b2540">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/asset/image/apple-touch-icon.png">
+  <meta name="description" content="Ensiklopedia penyakit gurame: gejala, penyebab, pencegahan, dan cara penanganan.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SiGura">
+  <meta property="og:title" content="Ensiklopedia Penyakit | SiGura">
+  <meta property="og:description" content="Ensiklopedia penyakit gurame: gejala, penyebab, pencegahan, dan cara penanganan.">
+  <meta property="og:url" content="%%SITUS%%%%ALAMAT%%">
+  <meta property="og:image" content="%%SITUS%%/asset/image/og-sigura.jpg">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="%%SITUS%%%%ALAMAT%%">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/asset/css/style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container">
+      <a href="/" class="brand">
+        <img src="/asset/image/icon.png" alt="">
+        <b>Si<span>Gura</span></b>
+      </a>
+      <button class="nav-toggle" aria-label="Buka menu" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a href="/">Beranda</a></li>
+        <li><a href="/scan">Scan</a></li>
+        <li><a href="/riwayat">Riwayat</a></li>
+        <li><a href="/penyakit" class="active">Penyakit</a></li>
+        <li><a href="/tentang">Tentang</a></li>
+        <li><a href="/masuk" class="btn btn-outline">Masuk</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <div id="ency-list">
+    <section class="ency-hero">
+      <div class="container ency-hero-grid">
+        <div class="ency-hero-teks">
+          <span class="ency-eyebrow">Ensiklopedia penyakit</span>
+          <h1>Penyakit gurame</h1>
+          <p>Kenali gejala, penyebab, dan cara menangani penyakit yang paling sering menyerang gurame budidaya.</p>
+
+          <div class="ency-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <label for="search" class="visually-hidden">Cari penyakit</label>
+            <input type="search" id="search" placeholder="Cari penyakit atau gejala">
+          </div>
+
+          <div class="cat-filter" id="cat-filter" role="radiogroup" aria-label="Filter penyebab"></div>
+        </div>
+
+        <!-- Ilustrasi: kaca pembesar menyusuri tubuh ikan, menyorot gejala satu per satu -->
+        <div class="pk-lab">
+          <div class="pk-lab-bar" aria-hidden="true"><i></i><i></i><i></i><span>Pemeriksa gejala</span></div>
+          <div class="pk-lab-ikan" aria-hidden="true">
+            <svg viewBox="0 0 320 180" class="pk-lab-svg">
+              <path class="ikan-badan" d="M38 92 C70 28 196 22 252 90 C196 158 70 154 38 92 Z"/>
+              <path class="ikan-ekor" d="M250 90 L300 52 Q288 90 300 128 Z"/>
+              <path class="ikan-sirip" d="M120 40 Q150 10 196 38 M118 142 Q150 168 190 144 M70 92 Q78 106 96 108"/>
+              <circle class="ikan-mata" cx="78" cy="80" r="7"/>
+              <circle class="ikan-pupil" cx="80" cy="79" r="3"/>
+              <g class="gejala g-white_spot"><circle cx="150" cy="70" r="3.2"/><circle cx="163" cy="80" r="2.6"/><circle cx="141" cy="84" r="2.8"/><circle cx="170" cy="66" r="2.4"/><circle cx="156" cy="93" r="2.6"/></g>
+              <g class="gejala g-jamur"><circle cx="206" cy="104" r="9"/><circle cx="216" cy="98" r="7"/><circle cx="214" cy="111" r="6.5"/><circle cx="198" cy="112" r="5.5"/></g>
+              <g class="gejala g-bakteri"><ellipse cx="116" cy="118" rx="11" ry="6"/><ellipse cx="132" cy="125" rx="6" ry="3.5"/></g>
+              <g class="gejala g-kutu_ikan"><ellipse cx="228" cy="78" rx="6" ry="4.5"/><ellipse cx="190" cy="54" rx="5" ry="3.8"/></g>
+            </svg>
+            <span class="pk-lab-lensa"></span>
+          </div>
+          <a class="pk-lab-hasil" id="lab-hasil" href="#">
+            <span class="pk-lab-label">Gejala terlihat</span>
+            <strong id="lab-gejala">Bintik putih kecil di tubuh</strong>
+            <span class="pk-lab-ke"><span class="pk-kat" id="lab-kat">Parasit</span><b id="lab-nama">White spot</b>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+          <div class="pk-lab-titik" id="lab-titik" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container ency-body">
+      <!-- Pencocok gejala (bisa dibuka-tutup) -->
+      <section class="matcher" id="matcher">
+        <button type="button" class="matcher-toggle" id="matcher-toggle" aria-expanded="false" aria-controls="matcher-panel">
+          <span class="matcher-title">
+            <strong>Cocokkan gejala</strong>
+            <small id="matcher-sub">Pilih gejala yang Anda temukan; penyakit yang paling sesuai akan ditampilkan di urutan teratas.</small>
+          </span>
+          <span class="matcher-badge hidden" id="matcher-badge">0</span>
+          <span class="chev" aria-hidden="true"></span>
+        </button>
+        <div class="matcher-panel" id="matcher-panel" hidden>
+          <div class="symptom-groups" id="symptom-chips"></div>
+          <div class="matcher-foot">
+            <button type="button" class="link-btn hidden" id="btn-clear-gejala">Hapus pilihan</button>
+            <button type="button" class="btn btn-primary" id="btn-apply">Lihat penyakit yang sesuai</button>
+          </div>
+        </div>
+      </section>
+
+      <p class="ency-count" id="ency-count" aria-live="polite"></p>
+      <div class="disease-grid" id="disease-grid"></div>
+      <div id="no-match" class="empty hidden">
+        <h2>Tidak ada yang cocok</h2>
+        <p>Coba kata kunci lain, misalnya "luka" atau "bintik", atau hapus filter yang dipilih.</p>
+        <button type="button" class="btn btn-outline" id="btn-reset-filter">Atur ulang pencarian</button>
+      </div>
+    </div>
+
+    </div>
+
+    <!-- Detail penyakit (halaman penuh, dibuka lewat penyakit.html#key) -->
+    <article class="pk-detail" id="detail" hidden aria-labelledby="d-nama">
+      <header class="pk-hero">
+        <div class="container">
+          <a href="/penyakit" class="pk-kembali" id="btn-kembali">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+            Semua penyakit
+          </a>
+          <div class="pk-hero-grid">
+            <div class="pk-hero-teks">
+              <div class="pk-tags" id="d-tags"></div>
+              <h1 id="d-nama"></h1>
+              <p class="pk-latin" id="d-latin"></p>
+              <p class="pk-ringkas" id="d-ringkasan"></p>
+              <p class="pk-catatan hidden" id="d-catatan"></p>
+            </div>
+            <div class="pk-angka" id="d-angka" aria-label="Ringkasan isi"></div>
+          </div>
+        </div>
+      </header>
+
+      <div class="container pk-badan">
+        <nav class="pk-nav" id="d-nav" aria-label="Bagian halaman"></nav>
+        <div class="pk-isi" id="d-isi"></div>
+      </div>
+
+      <div class="container pk-penutup">
+        <div class="pk-cta">
+          <div>
+            <strong>Ikan Anda menunjukkan gejala ini?</strong>
+            <p>Scan fotonya untuk deteksi awal, lalu tanyakan ke ahli bila ragu.</p>
+          </div>
+          <a href="/scan" class="btn btn-primary">Scan foto gurame</a>
+        </div>
+        <h2 class="pk-lain-judul">Penyakit lainnya</h2>
+        <div class="pk-lain" id="d-lain"></div>
+      </div>
+    </article>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" data-konten-bagian="Umum (semua halaman)">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="brand"><img src="/asset/image/icon.png" alt=""><b>Si<span>Gura</span></b></a>
+        <p>Deteksi awal kesehatan gurame dari satu foto, lengkap dengan saran penanganan dan konsultasi bersama ahli kesehatan ikan.</p>
+      </div>
+      <nav class="footer-kolom" aria-label="Fitur">
+        <h3>Fitur</h3>
+        <ul>
+          <li><a href="/scan">Scan foto</a></li>
+          <li><a href="/penyakit">Ensiklopedia penyakit</a></li>
+          <li><a href="/riwayat">Riwayat scan</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-kolom" aria-label="Informasi">
+        <h3>Informasi</h3>
+        <ul>
+          <li><a href="/tentang">Tentang SiGura</a></li>
+          <li><a href="/tentang#faq">Pertanyaan umum</a></li>
+          <li><a href="/?panduan=1">Panduan penggunaan</a></li>
+        </ul>
+      </nav>
+      <div class="footer-kolom footer-catatan">
+        <h3>Perlu diingat</h3>
+        <p>Hasil scan adalah deteksi awal, bukan diagnosis pasti. Untuk kasus berat, hubungi dokter hewan atau dinas perikanan setempat.</p>
+      </div>
+    </div>
+    <div class="footer-bawah">
+      <div class="container">
+        <p class="footer-copy" data-konten="umum.footer" data-label="Teks hak cipta di footer">© 2026 SiGura, Sistem Informasi Gurame.</p>
+        <p class="footer-legal"><a href="/privasi">Kebijakan privasi</a><a href="/ketentuan">Syarat dan ketentuan</a></p>
+        <p>Untuk pembudidaya gurame Indonesia</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/asset/js/api.js"></script>
+  <script src="/asset/js/main.js"></script>
+  <script src="/api/penyakit.js"></script>
+  <script src="/asset/js/data.js"></script>
+  <script src="/api/konten.js"></script>
+  <script src="/asset/js/konten.js"></script>
+  <script src="/asset/js/penyakit.js"></script>
+</body>
+</html>

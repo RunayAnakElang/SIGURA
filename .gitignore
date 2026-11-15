@@ -1,0 +1,35 @@
+# Python
+backend/venv/
+__pycache__/
+*.pyc
+
+# Data pengguna dan rahasia
+backend/sigurame.db
+backend/uploads/
+backend/pengaturan_email.json
+
+# Model AI (terlalu besar untuk GitHub)
+backend/model/
+*.pth
+*.h5
+
+# macOS
+.DS_Store
+
+# Rahasia JWT lokal (dibuat otomatis)
+backend/.jwt_secret
+backend/*.db
+deploy/.env
+backend/.env
+backend/logs/
+backups/
+
+# Lingkungan Python di folder utama
+.venv/
+*.keras
+
+# Pengaturan lokal editor / asisten
+.claude/
+
+# File sementara uji tampilan
+frontend/_hp_tmp_*

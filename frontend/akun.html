@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Akun | SiGura</title>
+  <link rel="icon" href="/asset/image/icon.png">
+  <meta name="theme-color" content="#0b2540">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/asset/image/apple-touch-icon.png">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/asset/css/style.css">
+</head>
+<body class="halaman-auth">
+  <div class="ap">
+    <aside class="ap-visual" aria-label="Tentang SiGura">
+      <a href="/" class="ap-logo"><img src="/asset/image/icon.png" alt=""><b>Si<span>Gura</span></b></a>
+      <div class="ap-visual-isi">
+        <p class="ap-eyebrow">Sistem Informasi Gurame</p>
+        <h2>Pantau kesehatan gurame budidaya Anda, cukup dari satu foto.</h2>
+        <div class="ap-demo" id="ap-demo" aria-hidden="true">
+          <div class="ap-demo-kepala">
+            <span class="ap-demo-logo"><img src="/asset/image/icon.png" alt=""></span>
+            <span><strong>Kolam 2 · Gurame</strong><small>Pemeriksaan hari ini</small></span>
+            <span class="ap-demo-langsung"><i></i>Langsung</span>
+          </div>
+          <div class="ap-demo-isi">
+            <div class="ad ad-foto" data-langkah="1">
+              <span class="ad-foto-ikon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l1.5-2h5L16 6h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+              <span><strong>foto_gurame.jpg</strong><small>Foto terkirim</small></span>
+            </div>
+            <div class="ad ad-analisis" data-langkah="2">
+              <span class="ad-label"><i></i>Model AI menganalisis foto</span>
+              <span class="ad-bar"><b></b></span>
+            </div>
+            <div class="ad ad-hasil" data-langkah="3">
+              <span class="ad-hasil-ikon">!</span>
+              <span><strong>Terindikasi serangan parasit</strong><small>Keyakinan: Yakin · 3 langkah penanganan</small></span>
+            </div>
+            <div class="ad ad-ahli" data-langkah="4">
+              <span class="ad-av">NT</span>
+              <span class="ad-gelembung">
+                <span class="ad-ketik"><i></i><i></i><i></i></span>
+                <span class="ad-pesan"><strong>Ahli kesehatan ikan</strong>Pisahkan ikan ke wadah karantina, lalu rendam dengan larutan garam ikan.</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="ap-kaki">© 2026 SiGura. Hasil scan merupakan deteksi awal, bukan diagnosis.</p>
+    </aside>
+
+    <main class="ap-panel">
+      <div class="ap-atas">
+        <a href="/" class="ap-logo ap-logo-hp"><img src="/asset/image/icon.png" alt=""><b>Si<span>Gura</span></b></a>
+        <a href="/" class="ap-kembali"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Kembali ke beranda</a>
+      </div>
+
+      <!-- Ilustrasi area biru (khusus HP) -->
+      <div class="ap-hp-visual" aria-hidden="true">
+        <span class="ahv-gelembung"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <div class="ahv-pusat">
+          <span class="ahv-cincin"></span><span class="ahv-cincin ahv-c2"></span>
+          <span class="ahv-logo"><img src="/asset/image/icon.png" alt=""></span>
+        </div>
+        <span class="ahv-chip ahv-1"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l1.5-2h5L16 6h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><circle cx="12" cy="13" r="3.5"/></svg>Scan foto</span>
+        <span class="ahv-chip ahv-2"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Hasil instan</span>
+        <span class="ahv-chip ahv-3"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Tanya ahli</span>
+      </div>
+      <div class="ap-form">
+        <!-- 1. Minta tautan reset -->
+        <form id="form-lupa" class="hidden" novalidate>
+          <span class="ap-ikon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L20 3M16 7l3 3M14 9l2 2"/></svg></span>
+          <div class="ap-kepala">
+            <h1>Lupa kata sandi?</h1>
+            <p>Masukkan email akun Anda. Kami akan mengirim tautan untuk membuat kata sandi baru.</p>
+          </div>
+          <div class="field"><label for="lupa-email">Email</label><input type="email" id="lupa-email" required autocomplete="email" placeholder="nama@email.com"></div>
+          <button type="submit" class="btn btn-primary ap-btn">Kirim tautan reset</button>
+          <details class="ap-bantuan">
+            <summary>Tidak menerima email?</summary>
+            <p>Tunggu beberapa menit dan periksa folder spam. Jika tetap tidak ada, hubungi admin SiGura:</p>
+            <ul id="kontak-admin"><li class="muted">Memuat kontak…</li></ul>
+          </details>
+          <a href="/masuk" class="ap-kembali-masuk"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Kembali ke halaman masuk</a>
+        </form>
+
+        <!-- 2. Atur kata sandi baru -->
+        <form id="form-reset" class="hidden" novalidate>
+          <span class="ap-ikon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+          <div class="ap-kepala">
+            <h1>Buat kata sandi baru</h1>
+            <p>Setelah disimpan, perangkat lain yang memakai akun ini akan keluar otomatis.</p>
+          </div>
+          <div class="field">
+            <label for="reset-baru">Kata sandi baru</label>
+            <div class="pw-wrap"><input type="password" id="reset-baru" minlength="8" required autocomplete="new-password" placeholder="Minimal 8 karakter"><button type="button" class="pw-lihat" aria-label="Tampilkan kata sandi" data-lihat="reset-baru"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+          </div>
+          <div class="field"><label for="reset-ulang">Ulangi kata sandi baru</label><input type="password" id="reset-ulang" minlength="8" required autocomplete="new-password" placeholder="Ketik ulang kata sandi"></div>
+          <button type="submit" class="btn btn-primary ap-btn">Simpan kata sandi</button>
+        </form>
+
+        <!-- 3. Hasil (verifikasi / selesai) -->
+        <div id="akun-hasil" class="hidden ap-hasil" role="status">
+          <span class="ap-ikon" id="hasil-ikon" data-jenis="email" aria-hidden="true">
+            <svg class="ik-email" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+            <svg class="ik-ok" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+            <svg class="ik-gagal" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
+          </span>
+          <div class="ap-kepala">
+            <h1 id="hasil-judul"></h1>
+            <p id="hasil-teks"></p>
+          </div>
+          <a href="/masuk" class="btn btn-primary ap-btn" id="hasil-tombol">Masuk</a>
+        </div>
+
+        <div id="auth-msg"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/asset/js/api.js"></script>
+  <script src="/asset/js/main.js"></script>
+  <script src="/asset/js/ap-demo.js"></script>
+  <script src="/asset/js/sandi.js"></script>
+  <script src="/asset/js/akun.js"></script>
+</body>
+</html>

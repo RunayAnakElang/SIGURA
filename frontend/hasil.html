@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hasil Deteksi | SiGura</title>
+  <link rel="icon" href="/asset/image/icon.png">
+  <meta name="theme-color" content="#0b2540">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/asset/image/apple-touch-icon.png">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/asset/css/style.css">
+  <style>
+    /* Pembayaran layanan validasi */
+    .pay-methods { display: grid; gap: .5rem; border: 0; padding: 0; margin: 0 0 1rem; }
+    .pay-methods legend { font-weight: 700; margin-bottom: .5rem; }
+    .pay-methods label { display: flex; align-items: center; gap: .6rem; padding: .75rem 1rem; border: 1.5px solid #dbe5ea; border-radius: 12px; cursor: pointer; font-weight: 600; }
+    .pay-methods label:has(input:checked) { border-color: var(--healthy); background: var(--teal-soft); }
+    .pay-methods input { accent-color: var(--healthy); }
+    #konsul-bayar .btn-primary { width: 100%; justify-content: center; }
+    .konsul-sub { font-size: .95rem; margin: .75rem 0 .5rem; color: var(--navy); }
+    .ketentuan { background: var(--bg); border-radius: var(--radius); padding: .75rem 1rem; margin: .5rem 0 1rem; font-size: .88rem; }
+    .ketentuan summary { font-weight: 700; cursor: pointer; }
+    .ketentuan ul { margin: .5rem 0 0 1.1rem; display: grid; gap: .3rem; color: var(--slate); }
+    .setuju { display: flex; gap: .5rem; align-items: flex-start; font-size: .9rem; margin: .25rem 0 1rem; cursor: pointer; }
+    .setuju input { margin-top: .2rem; accent-color: var(--healthy); }
+    /* Panel pembayaran */
+    .gateway { margin-top: .9rem; display: grid; gap: 1rem; }
+    .gw-ringkas { display: flex; justify-content: space-between; align-items: flex-start; gap: .75rem; padding-bottom: .9rem; border-bottom: 1px solid var(--line); }
+    .gw-label { display: block; font-size: .8rem; color: var(--slate); }
+    .gw-total { font-family: var(--font-display); font-size: 1.75rem; font-weight: 900; color: var(--navy); line-height: 1.15; }
+    .gw-chip { flex-shrink: 0; margin-top: .2rem; font-size: .72rem; font-weight: 700; background: #fff4e0; color: var(--warning); padding: .2rem .6rem; border-radius: 99px; }
+    .gw-detail { display: grid; grid-template-columns: auto 1fr; gap: .75rem 1.25rem; }
+    .gw-detail > div { display: grid; gap: .1rem; min-width: 0; }
+    .gw-detail dt { font-size: .78rem; color: var(--slate); }
+    .gw-detail dd { font-weight: 700; color: var(--ink); font-size: .93rem; }
+    .gw-kode { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .82rem !important; overflow-wrap: anywhere; }
+    .gw-aksi { display: grid; gap: .7rem; }
+    .gw-tunggu { display: flex; gap: .8rem; align-items: flex-start; padding: .85rem 1rem; border-radius: 14px; background: var(--water-soft); }
+    .gw-tunggu p { display: grid; gap: .15rem; min-width: 0; }
+    .gw-tunggu strong { font-size: .92rem; color: var(--navy); }
+    .gw-tunggu small { font-size: .82rem; color: var(--slate); line-height: 1.45; }
+    .gw-tunggu small a { font-weight: 700; }
+    .gw-tunggu.gagal { background: var(--sick-soft); }
+    .gw-tunggu.gagal .gw-spinner { display: none; }
+    .gw-spinner { flex-shrink: 0; width: 20px; height: 20px; margin-top: .1rem; border-radius: 50%; border: 3px solid rgba(58, 150, 201, .25); border-top-color: var(--water); animation: gw-putar .9s linear infinite; }
+    @keyframes gw-putar { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .gw-spinner { animation-duration: 3s; } }
+    .gw-link { display: flex; justify-content: center; align-items: center; gap: .6rem; color: var(--slate); font-size: .88rem; }
+    .gw-link .link-btn { font-size: .88rem; font-weight: 700; }
+    .pay-note { font-size: .82rem; margin-top: .75rem; }
+    .result-disclaimer { font-size: .82rem; opacity: .8; margin: .25rem 0 1rem; max-width: 38em; }
+    .konsul-refund { margin-top: 1rem; padding: .9rem 1rem; border-radius: 14px; background: #fff8ec; border: 1px solid #f3d9a8; font-size: .9rem; display: grid; gap: .6rem; }
+    .konsul-refund .btn { justify-self: start; }
+    .label-yakin { font-size: 1.05rem !important; line-height: 1.15; text-align: center; padding: 0 .4rem; }
+    /* Jenis penyakit dalam satu kelas */
+    .jenis-chips { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: -1.25rem 0 2rem; color: #c9d9e7; font-size: .92rem; }
+    .jenis-chips button { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25); color: #fff; border-radius: 99px; padding: .3rem .85rem; font: inherit; font-weight: 600; cursor: pointer; }
+    .jenis-chips button:hover { background: rgba(255,255,255,.2); }
+    .jenis-list { display: grid; gap: .75rem; }
+    .jenis-item { border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.15rem; background: #fff; }
+    .jenis-item h3 { font-size: 1.05rem; margin-bottom: .1rem; }
+    .jenis-item .latin { font-style: italic; color: var(--slate); font-size: .85rem; margin-bottom: .45rem; }
+    .jenis-item p:last-child { font-size: .95rem; }
+    /* Kartu ahli dipindah ke paling atas saat sudah dijawab / ahli bertanya */
+    .sorot { padding-top: 1.5rem; }
+    .sorot:empty { display: none; }
+    .sorot .konsul-card { box-shadow: none; }
+    .result-body.satu { grid-template-columns: 1fr; }
+    .result-body.satu .result-side { display: none; }
+    .model-awal { font-size: .92rem; color: #c9d9e7; margin: -.5rem 0 1.25rem; }
+    .model-awal s { opacity: .8; }
+    .batas-jawab { display: flex; gap: .6rem; align-items: center; padding: .75rem .9rem; border-radius: 14px; background: var(--bg); font-size: .92rem; margin-bottom: 1rem; }
+    .batas-jawab strong { color: var(--navy); }
+    .info-tanya { margin: 1rem 0; padding: 1rem 1.1rem; border-radius: 16px; background: #fff8ec; border: 1px solid #f3d9a8; }
+    .info-tanya h4 { font-size: 1rem; margin-bottom: .35rem; color: #7a4a00; }
+    .info-tanya blockquote { margin: .4rem 0 .9rem; padding: .6rem .8rem; border-left: 3px solid #e3a54a; background: #fff; border-radius: 8px; white-space: pre-line; }
+    .info-tanya .field { margin-bottom: .6rem; }
+    .info-tanya input[type="file"] { font-size: .88rem; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; padding: .5rem; }
+    .info-tanya .field { min-width: 0; }
+    .info-terkirim { margin: 1rem 0; font-size: .9rem; padding: .75rem .9rem; border-radius: 14px; background: var(--teal-soft); }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container">
+      <a href="/" class="brand">
+        <img src="/asset/image/icon.png" alt="">
+        <b>Si<span>Gura</span></b>
+      </a>
+      <button class="nav-toggle" aria-label="Buka menu" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a href="/">Beranda</a></li>
+        <li><a href="/scan" class="active">Scan</a></li>
+        <li><a href="/riwayat">Riwayat</a></li>
+        <li><a href="/penyakit">Penyakit</a></li>
+        <li><a href="/tentang">Tentang</a></li>
+        <li><a href="/masuk" class="btn btn-outline">Masuk</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- Belum ada hasil -->
+    <div id="no-result" class="container hidden">
+      <div class="empty result-empty">
+        <h2>Belum ada hasil scan</h2>
+        <p>Lakukan scan foto gurame terlebih dahulu untuk melihat hasil deteksi.</p>
+        <a href="/scan" class="btn btn-primary">Scan foto gurame</a>
+      </div>
+    </div>
+
+    <div id="result" class="hidden">
+      <!-- Jawaban/pertanyaan ahli tampil di sini (paling atas) -->
+      <div class="container sorot" id="sorot"></div>
+
+      <!-- Ringkasan hasil -->
+      <section class="result-hero" id="status">
+        <div class="container result-hero-grid">
+          <div class="result-photo-card frame">
+            <div class="frame-b"></div>
+            <img id="result-img" alt="Foto gurame yang discan">
+          </div>
+
+          <div class="result-hero-text">
+            <p class="result-meta" id="result-date"></p>
+            <span id="demo-badge" class="demo-badge hidden">Mode demo: model AI belum aktif, hasil bersifat acak</span>
+            <h1 id="status-title">–</h1>
+            <p class="model-awal hidden" id="model-awal"></p>
+            <p class="result-summary" id="summary"></p>
+            <div class="jenis-chips hidden" id="jenis-chips"></div>
+
+            <div class="gauge-row">
+              <div class="gauge" role="img" id="gauge" aria-label="Keyakinan model">
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                  <circle class="gauge-bg" cx="60" cy="60" r="52"/>
+                  <circle class="gauge-fg" id="gauge-fg" cx="60" cy="60" r="52"/>
+                </svg>
+                <span id="conf-text">0%</span>
+              </div>
+              <div class="gauge-text">
+                <strong>Keyakinan model</strong>
+                <p id="conf-desc"></p>
+              </div>
+            </div>
+
+            <p class="result-disclaimer hanya-hp">Deteksi awal, bukan diagnosis pasti. <a href="/tentang#faq">Selengkapnya</a></p>
+            <p class="result-disclaimer hanya-desktop">Hasil merupakan alat bantu identifikasi awal dan tidak menggantikan diagnosis dokter hewan. Model hanya mengenali tiga kondisi: sehat, infeksi jamur, dan serangan parasit. Penyakit lain, misalnya infeksi bakteri, tidak dapat dideteksi lewat scan; pilih Tanya ahli bila ragu.</p>
+
+            <div class="hero-actions">
+              <a href="/scan" class="btn btn-primary">Scan foto lain</a>
+              <a id="detail-link" href="/penyakit" class="btn btn-light">Detail penyakit</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="container result-body" id="result-body">
+        <!-- Kolom kiri: info & penanganan -->
+        <div class="result-main">
+          <div class="tabs result-tabs" role="tablist" id="result-tabs">
+            <button role="tab" class="active" data-tab="penanganan" id="tab-penanganan">Penanganan</button>
+            <button role="tab" data-tab="gejala" id="block-gejala">Gejala</button>
+            <button role="tab" data-tab="jenis" id="tab-jenis" class="hidden">Jenis</button>
+            <button role="tab" data-tab="info">Info</button>
+          </div>
+
+          <div class="tab-panel hidden" data-panel="jenis">
+            <h2>Kemungkinan jenis penyakit</h2>
+            <p class="muted" id="jenis-intro"></p>
+            <div class="jenis-list" id="jenis-list"></div>
+          </div>
+
+          <div class="tab-panel" data-panel="penanganan">
+            <h2 id="saran-title">Langkah penanganan awal</h2>
+            <p class="muted">Tandai langkah yang sudah Anda lakukan.</p>
+            <ul class="todo" id="penanganan"></ul>
+            <div class="todo-progress"><div class="bar"><span id="todo-bar"></span></div><span id="todo-text"></span></div>
+          </div>
+
+          <div class="tab-panel hidden" data-panel="gejala">
+            <h2>Gejala yang biasa terlihat</h2>
+            <p class="muted">Bandingkan dengan kondisi ikan Anda.</p>
+            <ul class="symptoms" id="gejala"></ul>
+          </div>
+
+          <div class="tab-panel hidden" data-panel="info">
+            <h2>Tentang hasil ini</h2>
+            <div class="info-kartu">
+              <div class="info-baris">
+                <span class="info-ikon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/></svg></span>
+                <div><strong>Bagaimana hasil ini dibuat?</strong>
+                  <p>Foto Anda dibaca oleh model kecerdasan buatan (AI) yang dilatih dengan ribuan foto gurame. Model ini hanya mengenali tiga kondisi: <b>sehat</b>, <b>infeksi jamur</b>, dan <b>serangan parasit</b>.</p></div>
+              </div>
+              <div class="info-baris">
+                <span class="info-ikon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg></span>
+                <div><strong>Ini deteksi awal, bukan diagnosis</strong>
+                  <p>Ketepatan hasil dipengaruhi cahaya, fokus, dan sudut foto. Penyakit di luar tiga kondisi di atas, misalnya infeksi bakteri, belum bisa dikenali lewat scan.</p></div>
+              </div>
+              <div class="info-baris">
+                <span class="info-ikon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H8l-4 4z"/></svg></span>
+                <div><strong>Kapan sebaiknya bertanya ke ahli?</strong>
+                  <ul>
+                    <li>Hasil scan menunjukkan <b>ragu</b>, atau tidak sesuai dengan yang Anda lihat.</li>
+                    <li>Ikan tidak mau makan atau lemas lebih dari 2 hari, walaupun hasilnya sehat.</li>
+                    <li>Luka atau bercak terus melebar setelah penanganan awal.</li>
+                  </ul></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom kanan: Tanya ahli -->
+        <aside class="result-side">
+          <section id="konsul" class="konsul-card">
+            <!-- 1. Tanya ahli: info layanan + konfirmasi -->
+            <div id="konsul-belum">
+              <div class="konsul-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 5h16v10H8l-4 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+              </div>
+              <h3>Ragu dengan hasilnya?</h3>
+              <p>Ahli kesehatan ikan akan memeriksa foto ini dan mengirim diagnosis serta saran penanganan maksimal 24 jam setelah pembayaran. Hasil scan tetap gratis.</p>
+              <div class="konsul-ahli">
+                <p class="konsul-ahli-judul">Dijawab oleh</p>
+                <ul class="ahli-list" data-ahli-list data-ahli-ringkas="1"></ul>
+              </div>
+              <button id="btn-konsul" class="btn btn-primary">Tanya ahli · Rp25.000</button>
+
+              <form id="konsul-form" class="hidden">
+                <h4 class="konsul-sub">Tentang layanan Tanya ahli</h4>
+                <dl class="konsul-dl">
+                  <dt>Biaya</dt><dd id="tarif-text">Rp25.000</dd>
+                  <dt>Estimasi waktu</dt><dd id="estimasi-text">Maksimal 1×24 jam</dd>
+                </dl>
+                <details class="ketentuan" open>
+                  <summary>Ketentuan layanan</summary>
+                  <ul id="ketentuan-list"></ul>
+                </details>
+                <div class="field">
+                  <label for="konsul-note">Ceritakan kondisi ikan ini (opsional)</label>
+                  <textarea id="konsul-note" rows="4" maxlength="500" placeholder="Ceritakan kondisi ikan di foto ini. Misalnya: sudah 3 hari tidak mau makan dan sering di permukaan."></textarea>
+                  <small class="muted" id="note-count">0/500</small>
+                </div>
+                <p class="quick-label">Ketuk gejala yang terlihat pada ikan ini:</p>
+                <div class="quick-tags" id="quick-tags">
+                  <button type="button">Tidak mau makan</button>
+                  <button type="button">Lemas, diam di dasar</button>
+                  <button type="button">Megap-megap di permukaan</button>
+                  <button type="button">Menggosokkan badan</button>
+                  <button type="button">Sirip rusak atau geripis</button>
+                  <button type="button">Ada luka atau borok</button>
+                </div>
+                <label class="setuju"><input type="checkbox" id="konsul-setuju"> Saya sudah membaca dan menyetujui ketentuan layanan</label>
+                <div id="konsul-msg"></div>
+                <div class="konsul-aksi">
+                  <button type="submit" class="btn btn-primary">Lanjut ke pembayaran</button>
+                  <button type="button" id="btn-konsul-batal" class="btn btn-ghost">Batal</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- 2. Pembayaran: pilih metode -> payment gateway -> berhasil / gagal -->
+            <div id="konsul-bayar" class="hidden">
+              <span class="pill pill-wait">Menunggu pembayaran</span>
+
+              <div id="pay-pilih">
+                <h3>Pilih metode pembayaran</h3>
+                <dl class="konsul-dl">
+                  <dt>Layanan</dt><dd>Tanya ahli</dd>
+                  <dt>Total</dt><dd class="pay-total"></dd>
+                </dl>
+                <div id="pay-gagal" class="alert alert-error hidden"></div>
+                <fieldset class="pay-methods">
+                  <legend>Metode pembayaran</legend>
+                  <label><input type="radio" name="metode" value="qris"> QRIS</label>
+                  <label><input type="radio" name="metode" value="transfer"> Transfer bank</label>
+                  <label><input type="radio" name="metode" value="ewallet"> E-wallet</label>
+                </fieldset>
+                <div id="pay-msg"></div>
+                <button type="button" id="btn-lanjut-bayar" class="btn btn-primary">Lanjutkan ke pembayaran</button>
+              </div>
+
+              <div id="pay-gateway" class="hidden">
+                <div class="gateway">
+                  <div class="gw-ringkas">
+                    <div>
+                      <span class="gw-label">Total pembayaran</span>
+                      <strong class="pay-total gw-total"></strong>
+                    </div>
+                    <span class="gw-chip" id="pay-gw-label">simulasi</span>
+                  </div>
+                  <dl class="gw-detail">
+                    <div><dt>Metode</dt><dd id="pay-metode"></dd></div>
+                    <div><dt>Kode transaksi</dt><dd id="pay-kode" class="gw-kode"></dd></div>
+                  </dl>
+                  <!-- Mode simulasi -->
+                  <div id="pay-simulasi" class="gw-aksi">
+                    <button type="button" id="btn-bayar-ok" class="btn btn-primary">Bayar</button>
+                    <div class="gw-link"><button type="button" id="btn-bayar-gagal" class="link-btn">Simulasikan pembayaran gagal</button></div>
+                  </div>
+                  <!-- Mode payment gateway (Xendit / Midtrans) -->
+                  <div id="pay-midtrans" class="hidden gw-aksi">
+                    <div class="gw-tunggu" id="pay-tunggu">
+                      <span class="gw-spinner" aria-hidden="true"></span>
+                      <p><strong id="pay-tunggu-judul">Menunggu pembayaran Anda</strong><small id="pay-mt-msg">Status diperbarui secara otomatis.</small></p>
+                    </div>
+                    <button type="button" id="btn-snap" class="btn btn-primary">Lanjutkan pembayaran</button>
+                    <div class="gw-link">
+                      <button type="button" id="btn-cek-bayar" class="link-btn">Periksa status</button>
+                      <span aria-hidden="true">·</span>
+                      <button type="button" id="btn-ganti-metode" class="link-btn">Ganti metode</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p class="muted pay-note" id="pay-note">Mode simulasi: belum terhubung ke payment gateway, tidak ada dana yang ditarik.</p>
+            </div>
+
+            <!-- 3. Menunggu jawaban ahli -->
+            <div id="konsul-menunggu" class="hidden">
+              <span class="pill pill-wait"><span class="pulse"></span><span id="menunggu-pill">Menunggu jawaban ahli</span></span>
+              <h3 id="menunggu-judul">Pembayaran berhasil</h3>
+              <p id="menunggu-teks">Foto dan catatan Anda sudah diteruskan ke ahli. Ahli menjawab maksimal 24 jam setelah pembayaran. Anda akan mendapat email dan notifikasi di menu Riwayat saat jawaban tersedia.</p>
+              <div class="batas-jawab" id="batas-jawab"></div>
+
+              <!-- Ahli meminta info tambahan -->
+              <form class="info-tanya hidden" id="info-form" novalidate>
+                <h4>Pertanyaan ahli</h4>
+                <p class="muted" style="font-size:.85rem" id="info-oleh"></p>
+                <blockquote id="info-pertanyaan"></blockquote>
+                <div class="field">
+                  <label for="info-jawab">Jawaban Anda</label>
+                  <textarea id="info-jawab" rows="4" maxlength="1000" placeholder="Misalnya: air kolam agak keruh, sudah 2 hari ikan tidak mau makan."></textarea>
+                </div>
+                <div class="field">
+                  <label for="info-foto">Foto tambahan (opsional)</label>
+                  <input type="file" id="info-foto" accept="image/jpeg,image/png">
+                </div>
+                <div id="info-msg"></div>
+                <button type="submit" class="btn btn-primary btn-sm" id="btn-info-kirim">Kirim jawaban ke ahli</button>
+              </form>
+              <div class="info-terkirim hidden" id="info-terkirim"></div>
+
+              <p class="muted" id="konsul-sent"></p>
+              <p class="muted" id="konsul-lunas"></p>
+              <div class="konsul-refund hidden" id="konsul-refund-ajak">
+                <p><strong>Ahli belum menjawab lebih dari 24 jam.</strong> Sesuai ketentuan layanan, Anda dapat mengajukan pengembalian dana penuh, atau tetap menunggu jawaban.</p>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-refund">Ajukan pengembalian dana</button>
+              </div>
+            </div>
+
+            <!-- 4. Jawaban ahli -->
+            <div id="konsul-selesai" class="hidden">
+              <div class="jw-kepala">
+                <span class="ahli-av" id="v-av" aria-hidden="true">A</span>
+                <div class="jw-siapa">
+                  <span class="pill pill-healthy">Sudah dijawab ahli</span>
+                  <strong id="v-nama"></strong>
+                  <small id="v-spesialisasi"></small>
+                </div>
+                <time class="jw-waktu" id="v-tanggal"></time>
+              </div>
+
+              <p id="v-koreksi" class="jw-koreksi hidden"></p>
+
+              <div class="jw-ringkas">
+                <div class="jw-kotak"><span>Diagnosis</span><strong id="v-diagnosis"></strong></div>
+                <div class="jw-kotak" id="v-keparahan-box"><span id="v-keparahan-label">Keparahan</span><strong id="v-keparahan"></strong></div>
+              </div>
+
+              <div class="jw-saran">
+                <h4>Saran penanganan dari ahli</h4>
+                <ol class="jw-langkah" id="v-langkah"></ol>
+                <div class="validator-msg hidden" id="v-pesan"></div>
+              </div>
+
+              <p class="jw-bayar" id="v-bayar"></p>
+            </div>
+
+            <!-- 5. Pengembalian dana -->
+            <div id="konsul-refund" class="hidden">
+              <span class="pill pill-wait">Pengembalian dana diproses</span>
+              <h3>Pengajuan pengembalian dana diterima</h3>
+              <p>Admin SiGura sedang memproses pengembalian dana Anda. Kami akan mengirimkan email setelah dana dikembalikan.</p>
+              <p class="muted" id="refund-info"></p>
+            </div>
+            <div id="konsul-batal" class="hidden">
+              <span class="pill">Dibatalkan</span>
+              <h3>Dana telah dikembalikan</h3>
+              <p>Pertanyaan ke ahli untuk hasil ini dibatalkan dan biayanya sudah dikembalikan. Anda dapat bertanya lagi dari hasil scan berikutnya.</p>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" data-konten-bagian="Umum (semua halaman)">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="brand"><img src="/asset/image/icon.png" alt=""><b>Si<span>Gura</span></b></a>
+        <p>Deteksi awal kesehatan gurame dari satu foto, lengkap dengan saran penanganan dan konsultasi bersama ahli kesehatan ikan.</p>
+      </div>
+      <nav class="footer-kolom" aria-label="Fitur">
+        <h3>Fitur</h3>
+        <ul>
+          <li><a href="/scan">Scan foto</a></li>
+          <li><a href="/penyakit">Ensiklopedia penyakit</a></li>
+          <li><a href="/riwayat">Riwayat scan</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-kolom" aria-label="Informasi">
+        <h3>Informasi</h3>
+        <ul>
+          <li><a href="/tentang">Tentang SiGura</a></li>
+          <li><a href="/tentang#faq">Pertanyaan umum</a></li>
+          <li><a href="/?panduan=1">Panduan penggunaan</a></li>
+        </ul>
+      </nav>
+      <div class="footer-kolom footer-catatan">
+        <h3>Perlu diingat</h3>
+        <p>Hasil scan adalah deteksi awal, bukan diagnosis pasti. Untuk kasus berat, hubungi dokter hewan atau dinas perikanan setempat.</p>
+      </div>
+    </div>
+    <div class="footer-bawah">
+      <div class="container">
+        <p class="footer-copy" data-konten="umum.footer" data-label="Teks hak cipta di footer">© 2026 SiGura, Sistem Informasi Gurame.</p>
+        <p class="footer-legal"><a href="/privasi">Kebijakan privasi</a><a href="/ketentuan">Syarat dan ketentuan</a></p>
+        <p>Untuk pembudidaya gurame Indonesia</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/asset/js/api.js"></script>
+  <script src="/asset/js/main.js"></script>
+  <script src="/api/penyakit.js"></script>
+  <script src="/asset/js/data.js"></script>
+  <script src="/api/konten.js"></script>
+  <script src="/asset/js/konten.js"></script>
+  <script src="/asset/js/ahli.js"></script>
+  <script src="/asset/js/hasil.js"></script>
+  <script src="/asset/js/panduan.js"></script>
+</body>
+</html>

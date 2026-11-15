@@ -1,0 +1,15 @@
+{
+  "name": "SiGura · Cek kesehatan gurame",
+  "short_name": "SiGura",
+  "description": "Deteksi awal penyakit ikan gurame dari satu foto, dengan konsultasi ahli kesehatan ikan.",
+  "lang": "id",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5f9fa",
+  "theme_color": "#0b2540",
+  "icons": [
+    { "src": "/asset/image/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/asset/image/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

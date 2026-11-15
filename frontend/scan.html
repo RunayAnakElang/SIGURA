@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scan Foto | SiGura</title>
+  <link rel="icon" href="/asset/image/icon.png">
+  <meta name="theme-color" content="#0b2540">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/asset/image/apple-touch-icon.png">
+  <meta name="description" content="Foto gurame Anda dan dapatkan hasil deteksi awal dalam hitungan detik.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SiGura">
+  <meta property="og:title" content="Scan Foto | SiGura">
+  <meta property="og:description" content="Foto gurame Anda dan dapatkan hasil deteksi awal dalam hitungan detik.">
+  <meta property="og:url" content="%%SITUS%%%%ALAMAT%%">
+  <meta property="og:image" content="%%SITUS%%/asset/image/og-sigura.jpg">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="%%SITUS%%%%ALAMAT%%">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/asset/css/style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container">
+      <a href="/" class="brand">
+        <img src="/asset/image/icon.png" alt="">
+        <b>Si<span>Gura</span></b>
+      </a>
+      <button class="nav-toggle" aria-label="Buka menu" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a href="/">Beranda</a></li>
+        <li><a href="/scan" class="active">Scan</a></li>
+        <li><a href="/riwayat">Riwayat</a></li>
+        <li><a href="/penyakit">Penyakit</a></li>
+        <li><a href="/tentang">Tentang</a></li>
+        <li><a href="/masuk" class="btn btn-outline">Masuk</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="scan-hero">
+      <div class="container">
+        <h1>Scan foto gurame</h1>
+        <p>Gunakan kamera secara langsung atau unggah foto. Kualitas foto akan diperiksa sebelum dianalisis.</p>
+        <ol class="scan-steps" id="scan-steps">
+          <li class="active">Pilih foto</li>
+          <li>Mulai scan</li>
+          <li>Lihat hasil</li>
+        </ol>
+      </div>
+    </section>
+
+    <div class="container scan-main">
+      <div class="scan-card">
+        <!-- Pilihan mode -->
+        <div class="mode-switch" role="tablist" aria-label="Cara mengambil foto">
+          <button type="button" role="tab" class="active" data-mode="upload" aria-selected="true">Unggah foto</button>
+          <button type="button" role="tab" data-mode="camera" aria-selected="false">Kamera</button>
+          <span class="mode-pill" aria-hidden="true"></span>
+        </div>
+
+        <!-- Area utama -->
+        <div class="stage frame" id="stage" data-state="upload">
+          <div class="frame-b"></div>
+
+          <!-- Mode unggah -->
+          <label for="input-gallery" class="upload-target" id="upload-target">
+            <svg class="up-icon" viewBox="0 0 48 48" aria-hidden="true">
+              <path d="M24 32V12m0 0l-8 8m8-8l8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M10 30v6a4 4 0 0 0 4 4h20a4 4 0 0 0 4-4v-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <strong class="hanya-desktop">Klik untuk memilih foto</strong>
+            <span class="hanya-desktop">atau seret foto ke sini, atau tempel dengan Ctrl/Cmd + V</span>
+            <strong class="hanya-hp">Ketuk untuk ambil atau pilih foto</strong>
+            <small>JPG atau PNG, maksimal 5 MB</small>
+          </label>
+
+          <!-- Mode kamera -->
+          <video id="video" playsinline muted></video>
+          <svg class="fish-guide" viewBox="0 0 400 220" aria-hidden="true">
+            <path d="M40 110 C 90 30, 250 20, 320 95 L 375 55 L 360 110 L 375 165 L 320 125 C 250 200, 90 190, 40 110 Z"
+                  fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="10 8" stroke-linejoin="round"/>
+            <circle cx="85" cy="100" r="7" fill="currentColor"/>
+          </svg>
+          <p class="guide-hint" id="guide-hint">Posisikan gurame di dalam garis</p>
+
+          <!-- Pratinjau & proses scan -->
+          <img id="preview" alt="Pratinjau foto gurame">
+          <div class="scan-line"></div>
+          <div class="scan-progress" id="loading">
+            <div class="bar"><span id="progress-bar"></span></div>
+            <span id="loading-text">Menganalisis foto…</span>
+          </div>
+        </div>
+
+        <input type="file" id="input-gallery" class="visually-hidden" accept="image/jpeg,image/png">
+        <input type="file" id="input-camera" class="visually-hidden" accept="image/*" capture="environment">
+
+        <!-- Kontrol mode kamera -->
+        <div class="stage-foot camera-foot" id="camera-foot">
+          <button type="button" class="shutter" id="btn-shutter" aria-label="Ambil foto"><span></span></button>
+        </div>
+
+        <!-- Kontrol setelah foto dipilih -->
+        <div class="stage-foot preview-foot" id="preview-foot">
+          <ul class="quality" id="quality" aria-label="Pengecekan kualitas foto"></ul>
+          <div class="scan-controls">
+            <button id="btn-reset" class="btn btn-ghost" type="button">Ganti foto</button>
+            <button id="btn-scan" class="btn btn-primary" type="button">Mulai scan</button>
+          </div>
+        </div>
+
+        <div id="message"></div>
+      </div>
+
+      <aside class="scan-aside">
+        <div class="panel">
+          <h2>Foto yang baik</h2>
+          <ul class="do-list">
+            <li>Ikan menyamping, kepala sampai ekor masuk bingkai</li>
+            <li>Tempat terang, fokus tajam</li>
+            <li>Satu foto untuk satu ikan</li>
+          </ul>
+          <h2 class="dont-title">Hindari</h2>
+          <ul class="dont-list">
+            <li>Foto gelap, blur, atau goyang</li>
+            <li>Pantulan cahaya di permukaan air</li>
+            <li>Ikan terpotong atau terlalu kecil</li>
+          </ul>
+        </div>
+        <p class="aside-note"><span>Hasil scan merupakan deteksi awal. Setelah scan, Anda dapat meminta ahli memeriksa hasilnya melalui <strong>Tanya ahli</strong>.</span></p>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" data-konten-bagian="Umum (semua halaman)">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="brand"><img src="/asset/image/icon.png" alt=""><b>Si<span>Gura</span></b></a>
+        <p>Deteksi awal kesehatan gurame dari satu foto, lengkap dengan saran penanganan dan konsultasi bersama ahli kesehatan ikan.</p>
+      </div>
+      <nav class="footer-kolom" aria-label="Fitur">
+        <h3>Fitur</h3>
+        <ul>
+          <li><a href="/scan">Scan foto</a></li>
+          <li><a href="/penyakit">Ensiklopedia penyakit</a></li>
+          <li><a href="/riwayat">Riwayat scan</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-kolom" aria-label="Informasi">
+        <h3>Informasi</h3>
+        <ul>
+          <li><a href="/tentang">Tentang SiGura</a></li>
+          <li><a href="/tentang#faq">Pertanyaan umum</a></li>
+          <li><a href="/?panduan=1">Panduan penggunaan</a></li>
+        </ul>
+      </nav>
+      <div class="footer-kolom footer-catatan">
+        <h3>Perlu diingat</h3>
+        <p>Hasil scan adalah deteksi awal, bukan diagnosis pasti. Untuk kasus berat, hubungi dokter hewan atau dinas perikanan setempat.</p>
+      </div>
+    </div>
+    <div class="footer-bawah">
+      <div class="container">
+        <p class="footer-copy" data-konten="umum.footer" data-label="Teks hak cipta di footer">© 2026 SiGura, Sistem Informasi Gurame.</p>
+        <p class="footer-legal"><a href="/privasi">Kebijakan privasi</a><a href="/ketentuan">Syarat dan ketentuan</a></p>
+        <p>Untuk pembudidaya gurame Indonesia</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/asset/js/api.js"></script>
+  <script src="/asset/js/main.js"></script>
+  <script src="/api/penyakit.js"></script>
+  <script src="/asset/js/data.js"></script>
+  <script src="/api/konten.js"></script>
+  <script src="/asset/js/konten.js"></script>
+  <script src="/asset/js/scan.js"></script>
+  <script src="/asset/js/panduan.js"></script>
+</body>
+</html>
