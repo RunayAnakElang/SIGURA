@@ -6216,3 +6216,8 @@ select.adm-select { padding-left: 1rem !important; padding-right: 2.4rem !import
 /* Metode pembayaran: judul (legend) di dalam kotak, bukan memotong garis tepi saat disorot merah */
 .pay-methods > legend { float: left; width: 100%; padding: 0; margin: 0 0 .6rem; }
 .pay-methods > legend + * { clear: both; }
+
+/* Riwayat: jarak antarbaris di kartu scan lebih lega */
+.h-item h3 { margin-bottom: .3rem; }
+.h-meta { margin-bottom: .55rem; line-height: 1.5; }
+.h-status-baris { margin-top: 0; gap: .5rem; }

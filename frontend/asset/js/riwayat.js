@@ -102,7 +102,7 @@ function judulItem(r) {
 
 function itemHTML(r) {
   const sehat = isSehat(r);
-  const yakin = (r.keyakinan && r.keyakinan.teks) || `${Math.round(r.confidence * 100)}%`;
+  const yakin = `${Math.round(r.confidence * 100)}%`;   // persentase keyakinan model
   const dilindungi = r.konsultasi && ["menunggu", "refund"].includes(r.konsultasi.status);
   const [kelas, teks] = tombolUtama(r);
   return `
