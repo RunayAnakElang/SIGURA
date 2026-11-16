@@ -5,6 +5,9 @@ Perintah pengelolaan SiGura di server (dijalankan dari folder backend).
   python kelola.py reset-sandi <email>         Atur ulang kata sandi akun dengan kata sandi acak; semua sesinya dicabut
   python kelola.py tes-email <alamat>          Kirim email uji untuk memastikan pengaturan email benar
   python kelola.py cek-produksi                Periksa pengaturan penting sebelum rilis
+  python kelola.py siapkan-produksi <tujuan.db> Buat database bersih untuk server dari SALINAN database ini:
+                                               data penyakit, konten, akun admin & ahli dipertahankan;
+                                               akun uji, scan, konsultasi, transaksi, dan log dihapus
 
 Memakai database yang sama dengan server (SIGURA_DB bila diatur).
 """
@@ -32,6 +35,12 @@ def main():
 
     if perintah == "cek-produksi":
         cek_produksi()
+        return
+    if perintah == "siapkan-produksi":
+        if len(sys.argv) < 3:
+            print("Gunakan: python kelola.py siapkan-produksi <tujuan.db>")
+            return
+        siapkan_produksi(sys.argv[2])
         return
 
     import app as A
@@ -81,8 +90,23 @@ def main():
         sys.exit(f"Perintah tidak dikenal: {perintah}\n{__doc__}")
 
 
+def baca_env(path):
+    """Isi os.environ dari file .env (tidak menimpa yang sudah ada)."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            for baris in f:
+                baris = baris.strip()
+                if baris and not baris.startswith("#") and "=" in baris:
+                    k, v = baris.split("=", 1)
+                    os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+    except OSError:
+        pass
+
+
 def cek_produksi():
-    """Daftar periksa rilis. Jalankan dengan variabel lingkungan produksi yang sama dengan server."""
+    """Daftar periksa rilis. Membaca deploy/.env dan backend/.env seperti server."""
+    baca_env(os.path.join(BASE_DIR, "..", "deploy", ".env"))
+    baca_env(os.path.join(BASE_DIR, ".env"))
     hasil = []
     env = os.environ
     hasil.append(("SIGURA_ENV=production", env.get("SIGURA_ENV") == "production"))
@@ -91,14 +115,63 @@ def cek_produksi():
     hasil.append(("Kunci Xendit mode LIVE (xnd_production_)", xkey.startswith("xnd_production_")))
     hasil.append(("XENDIT_WEBHOOK_TOKEN diisi", bool(env.get("XENDIT_WEBHOOK_TOKEN"))))
     hasil.append(("SIGURA_URL memakai https://", env.get("SIGURA_URL", "").startswith("https://")))
-    hasil.append(("Pengaturan email aktif", '"aktif": true' in open(os.path.join(BASE_DIR, "pengaturan_email.json")).read()
-                  if os.path.exists(os.path.join(BASE_DIR, "pengaturan_email.json")) else False))
+    json_email = os.path.join(BASE_DIR, "pengaturan_email.json")
+    hasil.append(("Pengaturan email aktif (SMTP_USER & SMTP_PASSWORD)",
+                  bool(env.get("SMTP_USER") and env.get("SMTP_PASSWORD")) or
+                  (os.path.exists(json_email) and '"aktif": true' in open(json_email).read())))
+    # Akun admin/ahli tidak boleh memakai sandi bawaan
+    db_path = env.get("SIGURA_DB") or os.path.join(BASE_DIR, "sigurame.db")
+    bawaan = []
+    if os.path.exists(db_path):
+        from werkzeug.security import check_password_hash
+        con = sqlite3.connect(db_path)
+        for email, h in con.execute("SELECT email, password_hash FROM users WHERE role IN ('admin','validator')"):
+            if check_password_hash(h, "admin123") or check_password_hash(h, "validator123"):
+                bawaan.append(email)
+        con.close()
+    hasil.append(("Tidak ada akun admin/ahli bersandi bawaan" + (f" (masih: {', '.join(bawaan)})" if bawaan else ""), not bawaan))
+    hasil.append(("Ada minimal 1 super admin", os.path.exists(db_path) and bool(
+        sqlite3.connect(db_path).execute("SELECT 1 FROM users WHERE role='admin'").fetchone())))
     hasil.append(("File model lengkap", all(os.path.exists(os.path.join(BASE_DIR, "model", f)) for f in
                   ("final_mobilenetv2.keras", "final_resnet50.keras", "final_efficientnetb0.keras"))))
     print()
     for nama, ok in hasil:
         print(("  [OK]   " if ok else "  [BELUM] ") + nama)
     print()
+
+
+def siapkan_produksi(tujuan):
+    """Salin database ke `tujuan` lalu bersihkan data uji. Database asal tidak diubah."""
+    sumber = os.environ.get("SIGURA_DB") or os.path.join(BASE_DIR, "sigurame.db")
+    tujuan = os.path.abspath(tujuan)
+    if os.path.exists(tujuan):
+        print(f"[!] {tujuan} sudah ada. Hapus dulu atau pilih nama lain (tidak ditimpa).")
+        return
+    if os.path.abspath(sumber) == tujuan:
+        print("[!] Tujuan tidak boleh sama dengan database asal.")
+        return
+    asal = sqlite3.connect(f"file:{sumber}?mode=ro", uri=True)
+    baru = sqlite3.connect(tujuan)
+    asal.backup(baru)   # salinan utuh & konsisten
+    asal.close()
+    c = baru.cursor()
+    ada = {r[0] for r in c.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+    for tabel in ("konsultasi_revisi", "konsultasi", "pembayaran", "tagihan", "scans",
+                  "aktivitas", "token_sekali", "email_log"):
+        if tabel in ada:
+            c.execute(f"DELETE FROM {tabel}")
+    c.execute("DELETE FROM users WHERE role NOT IN ('admin','validator')")
+    c.execute("UPDATE users SET token_versi = token_versi + 1")   # semua sesi lama tidak berlaku di server
+    baru.commit()
+    baru.execute("VACUUM")
+    ringkas = {t: baru.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0] for t in ("users", "penyakit", "konten", "scans")}
+    akun = baru.execute("SELECT email, role FROM users ORDER BY role").fetchall()
+    baru.close()
+    print(f"[OK] Database produksi dibuat: {tujuan}")
+    print(f"     {ringkas['users']} akun, {ringkas['penyakit']} penyakit, {ringkas['konten']} konten tersimpan, {ringkas['scans']} scan")
+    for email, role in akun:
+        print(f"     - {email} ({role})")
+    print("     Jangan lupa ganti sandi bawaan: python kelola.py reset-sandi <email> (dengan SIGURA_DB menunjuk ke file ini).")
 
 
 if __name__ == "__main__":

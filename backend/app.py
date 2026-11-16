@@ -176,7 +176,11 @@ app.json.sort_keys = False   # pertahankan urutan data (misalnya urutan penyakit
 app.config["JWT_SECRET_KEY"] = jwt_secret()
 app.config["JWT_ACCESS_TOKEN_EXPIRES"] = timedelta(days=7)
 # Frontend dilayani dari server yang sama, jadi CORS hanya perlu untuk pengembangan (Live Server)
-CORS(app, origins=os.environ.get("CORS_ORIGINS", "*").split(","))
+# Produksi: frontend & API satu domain, jadi CORS tidak dibuka kecuali CORS_ORIGINS diisi.
+# Lokal: dibuka untuk Live Server (port 5500).
+_cors = os.environ.get("CORS_ORIGINS", "").strip()
+if _cors or not PRODUCTION:
+    CORS(app, origins=(_cors or "*").split(","))
 jwt = JWTManager(app)
 
 # ---------- Log error ke file (berputar, maks 5 x 2 MB) ----------
