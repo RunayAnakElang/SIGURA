@@ -104,6 +104,13 @@ $("form-sandi").addEventListener("submit", async e => {
   if (!lama || !baru) return (msg.innerHTML = `<div class="alert alert-error">Isi kata sandi lama dan baru.</div>`);
   if (Sandi.cek(baru)) return (msg.innerHTML = `<div class="alert alert-error">${Sandi.cek(baru)}</div>`);
   if (baru !== ulang) return (msg.innerHTML = `<div class="alert alert-error">Konfirmasi kata sandi baru tidak sesuai.</div>`);
+  msg.innerHTML = "";
+  const yakin = await Notif.konfirmasi({
+    judul: "Yakin ingin mengubah kata sandi?",
+    pesan: "Setelah diubah, gunakan kata sandi baru untuk masuk. Perangkat lain yang memakai akun ini akan otomatis keluar.",
+    ya: "Ya, ubah kata sandi", tidak: "Batal"
+  });
+  if (!yakin) return;
   try {
     const r = await api("/api/me/password", { method: "PUT", body: { lama, baru } });
     if (r.token) Auth.save(r.token, Auth.user());   // perangkat ini tetap masuk; perangkat lain otomatis keluar
