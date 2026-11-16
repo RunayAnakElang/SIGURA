@@ -6254,3 +6254,4 @@ select.adm-select { padding-left: 1rem !important; padding-right: 2.4rem !import
   .result-hero-text > h1 { font-size: 21px !important; line-height: 1.25 !important; gap: .65rem; align-items: center; }
   .result-hero-text > h1::before { width: 36px; height: 36px; border-radius: 11px; font-size: 18px; }
 }
+@media (max-width: 480px) { .result-hero-text > h1 { font-size: 23px !important; } }
