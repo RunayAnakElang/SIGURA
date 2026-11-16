@@ -6213,3 +6213,6 @@ select.adm-select { padding-left: 1rem !important; padding-right: 2.4rem !import
 @media (max-width: 480px) { .footer-bawah p.footer-legal { justify-content: center; width: 100%; } }
 /* Footer HP: jarak antara hak cipta dan tautan hukum */
 @media (max-width: 480px) { .footer-bawah p.footer-legal { margin-top: 1rem !important; } }
+/* Metode pembayaran: judul (legend) di dalam kotak, bukan memotong garis tepi saat disorot merah */
+.pay-methods > legend { float: left; width: 100%; padding: 0; margin: 0 0 .6rem; }
+.pay-methods > legend + * { clear: both; }
