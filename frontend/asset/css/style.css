@@ -6232,3 +6232,11 @@ select.adm-select { padding-left: 1rem !important; padding-right: 2.4rem !import
 /* Profil: pesan kesalahan form tidak menempel ke tombol */
 #sandi-msg:not(:empty), #profil-msg:not(:empty) { margin: .4rem 0 1.1rem; }
 #sandi-msg .alert, #profil-msg .alert { padding: .65rem .9rem; font-size: .88rem; border-radius: 12px; margin: 0; }
+/* Hasil HP: "Yakin" teks biasa seukuran label di sebelahnya (bukan pil putih besar) */
+@media (max-width: 480px) {
+  .result-hero .gauge #conf-text {
+    padding: 0 !important; background: none !important; border-radius: 0;
+    font-size: 13px !important; font-weight: 700 !important; line-height: 1.4; color: #fff !important;
+  }
+  .result-hero .gauge-row { gap: .35rem !important; }
+}
