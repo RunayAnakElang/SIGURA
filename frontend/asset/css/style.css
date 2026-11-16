@@ -6240,3 +6240,12 @@ select.adm-select { padding-left: 1rem !important; padding-right: 2.4rem !import
   }
   .result-hero .gauge-row { gap: .35rem !important; }
 }
+/* Hasil HP: "Yakin" tag putih kecil, teks biru, ukuran sama dengan label; sejajar tengah */
+@media (max-width: 480px) {
+  .result-hero .gauge-row { align-items: center !important; gap: .45rem !important; }
+  .result-hero .gauge { display: inline-flex; align-items: center; }
+  .result-hero .gauge #conf-text {
+    padding: .1rem .55rem !important; background: #fff !important; border-radius: 99px;
+    font-size: 13px !important; font-weight: 700 !important; line-height: 1.4; color: var(--navy) !important;
+  }
+}
