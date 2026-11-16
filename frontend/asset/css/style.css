@@ -6223,3 +6223,8 @@ select.adm-select { padding-left: 1rem !important; padding-right: 2.4rem !import
 .h-status-baris { margin-top: 0; gap: .5rem; }
 /* Riwayat: angka keyakinan tidak menempel ke teks sebelumnya */
 .h-meta strong { margin-left: .3rem; }
+/* Footer HP: tautan hukum di tengah antara hak cipta dan tepi bawah (jarak atas = bawah) */
+@media (max-width: 480px) {
+  .footer-bawah p.footer-legal { margin-top: 2.25rem !important; }
+  .footer { padding-bottom: calc(2.25rem + env(safe-area-inset-bottom, 0px)) !important; }
+}
