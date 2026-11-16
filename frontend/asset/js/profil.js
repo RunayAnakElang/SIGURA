@@ -38,7 +38,10 @@ function buatNavbar() {
 function renderProfil(p) {
   $("pf-role").textContent = NAMA_ROLE[p.role] || p.role;
   $("pf-role").className = "role-tag " + p.role;
-  $("pf-judul").textContent = p.nama;
+  // Huruf depan tiap kata kapital (mis. "room anak" -> "Room Anak"); nama berupa email dibiarkan apa adanya
+  $("pf-judul").textContent = p.nama.includes("@") ? p.nama
+    : p.nama.replace(/(^|\s)(\S+)/g, (_, spasi, kata) =>   // gelar/singkatan bertitik (drh., M.P.) tidak diubah
+        spasi + (kata.includes(".") ? kata : kata[0].toUpperCase() + kata.slice(1)));
   $("pf-sub").textContent = p.role === "validator"
     ? "Kelola profil ahli dan lihat riwayat validasi yang telah Anda lakukan."
     : "Kelola informasi akun dan kata sandi.";
