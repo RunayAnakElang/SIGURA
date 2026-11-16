@@ -6211,3 +6211,5 @@ select.adm-select { padding-left: 1rem !important; padding-right: 2.4rem !import
 .konsul-tutup { margin: .5rem 0 0; padding: .8rem 1rem; border-radius: 14px; background: #fff8ec; border: 1px solid #f3d9a8; color: #7a4a00; font-size: .9rem; line-height: 1.5; }
 /* Footer HP: tautan Kebijakan privasi & Syarat dan ketentuan rata tengah */
 @media (max-width: 480px) { .footer-bawah p.footer-legal { justify-content: center; width: 100%; } }
+/* Footer HP: jarak antara hak cipta dan tautan hukum */
+@media (max-width: 480px) { .footer-bawah p.footer-legal { margin-top: 1rem !important; } }
