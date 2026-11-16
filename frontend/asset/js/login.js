@@ -107,16 +107,19 @@ forms.register.addEventListener("submit", async e => {
   const nama = document.getElementById("reg-name").value.trim();
   const email = document.getElementById("reg-email").value.trim();
   const pass = document.getElementById("reg-pass").value;
-  const lokasiEl = document.getElementById("reg-lokasi");
-  const lokasi = lokasiEl ? lokasiEl.value.trim() : "";
+  const pass2 = document.getElementById("reg-pass2").value;
   if (!nama || !email || !pass) return showMsg("Lengkapi nama, email, dan kata sandi.");
   if (!document.getElementById("reg-email").checkValidity()) return showMsg("Format email tidak valid.");
   const lemah = Sandi.cek(pass);
   if (lemah) { document.getElementById("reg-pass").focus(); return showMsg(lemah); }
+  if (pass !== pass2) {
+    document.getElementById("reg-pass2").focus();
+    return showMsg("Konfirmasi kata sandi tidak sama. Ketik ulang kata sandi yang sama.");
+  }
 
   setLoading(forms.register, true, "Membuat akun…");
   try {
-    await api("/api/register", { method: "POST", body: { nama, email, password: pass, lokasi } });
+    await api("/api/register", { method: "POST", body: { nama, email, password: pass } });
     await masuk(email, pass, true); // langsung masuk setelah daftar
   } catch (err) {
     showMsg(err.message);
