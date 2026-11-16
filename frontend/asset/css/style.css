@@ -5312,8 +5312,8 @@ body.halaman-auth main { padding-bottom: 0; }
 .ikan-ekor { fill: rgba(127,209,199,.06); stroke: #7fd1c7; stroke-width: 2.5; stroke-linejoin: round; }
 .ikan-sirip { fill: none; stroke: rgba(127,209,199,.55); stroke-width: 2; stroke-linecap: round; }
 .ikan-mata { fill: #fff; } .ikan-pupil { fill: #0b2540; }
-.gejala { opacity: .25; transition: opacity .5s; }
-.gejala.aktif { opacity: 1; animation: gejala-denyut 1.2s ease-in-out infinite; }
+.pk-lab-svg .gejala { opacity: .25; transition: opacity .5s; }
+.pk-lab-svg .gejala.aktif { opacity: 1; animation: gejala-denyut 1.2s ease-in-out infinite; }
 .g-white_spot circle { fill: #fff; }
 .g-jamur circle { fill: rgba(255,255,255,.75); }
 .g-bakteri ellipse { fill: #e2695f; }
@@ -5346,7 +5346,7 @@ body.halaman-auth main { padding-bottom: 0; }
 @keyframes ikan-renang { 50% { transform: translateY(-4px) rotate(-.6deg); } }
 @keyframes gejala-denyut { 50% { opacity: .55; } }
 @keyframes hasil-masuk { from { opacity: 0; transform: translateY(6px); } }
-@media (prefers-reduced-motion: reduce) { .pk-lab-svg, .gejala.aktif, .pk-lab-hasil.ganti { animation: none; } .pk-lab-lensa { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .pk-lab-svg, .pk-lab-svg .gejala.aktif, .pk-lab-hasil.ganti { animation: none; } .pk-lab-lensa { transition: none; } }
 
 @media (max-width: 880px) {
   .ency-hero { padding: 2rem 0 2.5rem; }
