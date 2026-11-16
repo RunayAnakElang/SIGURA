@@ -6228,3 +6228,7 @@ select.adm-select { padding-left: 1rem !important; padding-right: 2.4rem !import
   .footer-bawah p.footer-legal { margin-top: 2.25rem !important; }
   .footer { padding-bottom: calc(2.25rem + env(safe-area-inset-bottom, 0px)) !important; }
 }
+
+/* Profil: pesan kesalahan form tidak menempel ke tombol */
+#sandi-msg:not(:empty), #profil-msg:not(:empty) { margin: .4rem 0 1.1rem; }
+#sandi-msg .alert, #profil-msg .alert { padding: .65rem .9rem; font-size: .88rem; border-radius: 12px; margin: 0; }
