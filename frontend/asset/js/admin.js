@@ -193,7 +193,7 @@ function bukaMenuUser(tombol, u) {
     <p class="adm-menu-judul">Ubah role <span>sekarang: ${NAMA_ROLE[u.role]}</span></p>
     ${lain.map(([r, label]) => `<button type="button" role="menuitem" data-jadi="${r}">${ikonMenu("role")}<span>Jadikan ${label}</span></button>`).join("")}
     <hr>
-    <button type="button" role="menuitem" data-aksi="reset">${ikonMenu("reset")}<span>Buat tautan reset sandi<small>Untuk pengguna yang lupa sandi tapi email reset tidak masuk. Tautan dikirim manual, mis. lewat WhatsApp.</small></span></button>
+    <button type="button" role="menuitem" data-aksi="reset">${ikonMenu("reset")}<span>Kirim tautan reset sandi<small>Tautan atur ulang kata sandi langsung dikirim ke email pengguna (berlaku 24 jam).</small></span></button>
     <hr>
     <button type="button" role="menuitem" class="bahaya" data-aksi="hapus">${ikonMenu("hapus")}<span>Hapus akun</span></button>`;
   document.body.appendChild(menuUser);
@@ -249,21 +249,26 @@ async function hapusUser(u) {
   } catch (err) { gagal(err); }
 }
 
-// Untuk pengguna yang lupa sandi tapi email-nya tidak masuk: tautan dikirim admin lewat WhatsApp dsb.
+// Kirim tautan atur ulang kata sandi ke email pengguna. Tautan juga ditampilkan sebagai cadangan
+// (untuk dikirim manual lewat WhatsApp bila email tidak masuk).
 async function buatTautanReset(u) {
-  const ya = await Notif.konfirmasi({ judul: `Buat tautan reset untuk ${u.nama}?`, ya: "Buat tautan",
-    pesan: "Tautan berlaku 24 jam dan hanya bisa dipakai sekali. Kirimkan hanya ke pemilik akun, setelah identitasnya Anda pastikan." });
+  const ya = await Notif.konfirmasi({ judul: `Kirim tautan reset ke ${u.nama}?`, ya: "Kirim ke email",
+    pesan: `Tautan atur ulang kata sandi dikirim ke ${u.email}. Berlaku 24 jam dan hanya bisa dipakai sekali.` });
   if (!ya) return;
   try {
     const r = await api(`/api/admin/users/${u.id}/tautan-reset`, { method: "POST" });
-    bukaInfo("Tautan atur ulang kata sandi", `Untuk ${u.nama} · berlaku ${r.berlaku}`, `
-      <div class="field"><label for="di-tautan">Tautan</label><input id="di-tautan" readonly value="${escapeHTML(r.tautan)}"></div>
-      <button type="button" class="btn btn-primary btn-sm" id="di-salin">Salin tautan</button>`);
-    $("di-tautan").select();
+    bukaInfo(r.email_aktif ? "Tautan reset terkirim" : "Email belum aktif",
+      r.email_aktif ? `Dikirim ke ${r.email} · berlaku ${r.berlaku}` : `Kirim tautan ini manual ke ${u.nama} · berlaku ${r.berlaku}`, `
+      <p class="muted" style="margin-bottom:.8rem">${r.email_aktif
+        ? "Jika email tidak masuk (cek juga folder spam), salin tautan di bawah lalu kirim lewat WhatsApp setelah memastikan identitas pemilik akun."
+        : "Server belum diatur untuk mengirim email, jadi tautan tidak terkirim. Salin dan kirim manual ke pemilik akun."}</p>
+      <div class="field"><label for="di-tautan">Tautan cadangan</label><input id="di-tautan" readonly value="${escapeHTML(r.tautan)}"></div>
+      <button type="button" class="btn btn-ghost btn-sm" id="di-salin">Salin tautan</button>`);
     $("di-salin").addEventListener("click", async () => {
       try { await navigator.clipboard.writeText(r.tautan); } catch { $("di-tautan").select(); document.execCommand("copy"); }
-      Notif.sukses("Tautan disalin", "Kirimkan ke pemilik akun.");
+      Notif.sukses("Tautan disalin", "Kirimkan hanya ke pemilik akun.");
     });
+    if (r.email_aktif) toast("Tautan reset terkirim", `Email dikirim ke ${r.email}.`);
   } catch (err) { gagal(err); }
 }
 

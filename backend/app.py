@@ -2316,12 +2316,19 @@ def admin_ubah_user(user_id):
 @role_required("admin")
 def admin_tautan_reset(user_id):
     """Untuk pengguna yang tidak bisa menerima email: admin membuat tautan reset (berlaku 24 jam) lalu mengirimkannya."""
-    u = db().execute("SELECT id, nama FROM users WHERE id=?", (user_id,)).fetchone()
+    u = db().execute("SELECT id, nama, email FROM users WHERE id=?", (user_id,)).fetchone()
     if not u:
         return err("Akun tidak ditemukan.", 404)
     t = buat_token_sekali(u["id"], "reset", 24)
-    catat("admin_buat_tautan_reset", f"user:{user_id}", u["nama"])
-    return jsonify({"tautan": url_web(f"akun?reset={t}"), "berlaku": "24 jam"})
+    tautan = url_web(f"akun?reset={t}")
+    # Langsung dikirim ke email pengguna; tautan juga dikembalikan ke admin sebagai cadangan (mis. lewat WhatsApp)
+    kirim_email(u["email"], "Atur ulang kata sandi SiGura", [
+        f"Yth. {htmllib.escape(u['nama'])},",
+        "Admin SiGura membuatkan tautan untuk mengatur ulang kata sandi akun Anda. Tautan berlaku 24 jam "
+        "dan hanya dapat dipakai sekali.",
+        "Abaikan email ini jika Anda tidak memintanya."], ("Atur ulang kata sandi", tautan))
+    catat("admin_kirim_tautan_reset", f"user:{user_id}", u["nama"])
+    return jsonify({"tautan": tautan, "berlaku": "24 jam", "email": u["email"], "email_aktif": bool(email_cfg().get("aktif"))})
 
 
 @app.delete("/api/admin/users/<int:user_id>")
