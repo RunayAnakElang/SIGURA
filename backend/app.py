@@ -1294,13 +1294,19 @@ def ubah_profil():
 def ubah_password():
     b = request.get_json(silent=True) or {}
     lama, baru = b.get("lama") or "", b.get("baru") or ""
+    kunci = f"ganti-sandi:{uid()}"
+    if batas_lewat(kunci, 10, 900):   # cegah menebak sandi lama berulang-ulang
+        return err(f"Terlalu banyak percobaan. Coba lagi dalam {sisa_menit(kunci, 900)} menit.", 429)
     u = db().execute("SELECT password_hash FROM users WHERE id=?", (uid(),)).fetchone()
     if not u or not check_password_hash(u["password_hash"], lama):
+        tambah_percobaan(kunci)
         return err("Kata sandi lama salah.")
     if cek_sandi(baru):
         return err(cek_sandi(baru))
     if baru == lama:
         return err("Kata sandi baru harus berbeda dari yang lama.")
+    if b.get("cek_saja"):   # dipakai halaman Profil: periksa dulu sebelum menampilkan konfirmasi
+        return jsonify({"message": "Kata sandi lama benar."})
     db().execute("UPDATE users SET password_hash=?, token_versi=token_versi+1 WHERE id=?", (generate_password_hash(baru), uid()))
     db().commit()
     catat("ganti_sandi", f"user:{uid()}")

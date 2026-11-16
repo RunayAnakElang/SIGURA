@@ -105,6 +105,13 @@ $("form-sandi").addEventListener("submit", async e => {
   if (Sandi.cek(baru)) return (msg.innerHTML = `<div class="alert alert-error">${Sandi.cek(baru)}</div>`);
   if (baru !== ulang) return (msg.innerHTML = `<div class="alert alert-error">Konfirmasi kata sandi baru tidak sesuai.</div>`);
   msg.innerHTML = "";
+  // Periksa dulu ke server (sandi lama benar? sandi baru boleh?) sebelum menanyakan konfirmasi
+  try {
+    await api("/api/me/password", { method: "PUT", body: { lama, baru, cek_saja: true } });
+  } catch (err) {
+    if (/lama salah/i.test(err.message)) $("pw-lama").focus();
+    return (msg.innerHTML = `<div class="alert alert-error">${escapeHTML(err.message)}</div>`);
+  }
   const yakin = await Notif.konfirmasi({
     judul: "Yakin ingin mengubah kata sandi?",
     pesan: "Setelah diubah, gunakan kata sandi baru untuk masuk. Perangkat lain yang memakai akun ini akan otomatis keluar.",

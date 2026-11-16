@@ -94,6 +94,17 @@ class TesAkun(DasarUji):
         r = self.c.post("/api/login", json={"email": f"petani{DasarUji.hitung}@uji.id", "password": "salah1234"})
         self.assertEqual(r.status_code, 401)
 
+    def test_ubah_sandi_cek_dulu(self):
+        h = self.daftar_dan_masuk("gurame123")
+        r = self.c.put("/api/me/password", headers=h, json={"lama": "salah1234", "baru": "kolam2026", "cek_saja": True})
+        self.assertEqual(r.status_code, 400)
+        self.assertIn("lama salah", r.get_json()["error"])
+        r = self.c.put("/api/me/password", headers=h, json={"lama": "gurame123", "baru": "kolam2026", "cek_saja": True})
+        self.assertEqual(r.status_code, 200)
+        # cek_saja tidak mengubah sandi: sandi lama masih berlaku
+        email = f"petani{DasarUji.hitung}@uji.id"
+        self.assertEqual(self.c.post("/api/login", json={"email": email, "password": "gurame123"}).status_code, 200)
+
     def test_halaman_akun_wajib_login(self):
         self.assertEqual(self.c.get("/api/me").status_code, 401)
 
