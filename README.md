@@ -192,7 +192,10 @@ Untuk menghentikan aplikasi, tekan `Ctrl + C` di terminal. Saat ingin menjalanka
 
 | Nama | Peran |
 |---|---|
-| Runay | Full Stack Developer |
-| Renata | Pengembangan model machine learning |
+| Renata Vania Yuniastita | Project Manager |
+| Arini Rahmatya Putri | System Analyst |
+| Runay Anak Elang | UI dan Frontend Developer |
+| Cinta Izmy Fadilla | Backend Developer |
+| Hawa Andini Hadi | QA / Tester |
 
 Capstone Project Sistem Informasi, Universitas Negeri Surabaya, 2026.
