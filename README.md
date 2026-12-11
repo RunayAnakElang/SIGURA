@@ -154,15 +154,9 @@ python -m unittest discover -s tests -v
 
 Tes memakai database sementara, jadi aman dijalankan kapan saja.
 
-## Deploy
+## Coba langsung
 
-Ringkasnya: Gunicorn (1 worker, karena 3 model Keras dimuat per worker dan butuh RAM besar) di belakang Nginx, dijalankan sebagai service systemd, HTTPS lewat Let's Encrypt, dan backup harian lewat cron.
-
-```bash
-gunicorn -w 1 --threads 4 -b 0.0.0.0:5000 app:app
-```
-
-Langkah lengkap sebelum rilis ada di **[deploy/CHECKLIST-RILIS.md](deploy/CHECKLIST-RILIS.md)**: domain, `.env`, Xendit, email, model, pemantauan, privasi, akun, dan uji akhir.
+SiGura sudah online dan bisa dicoba di **[sigura.my.id](https://sigura.my.id)** (paling nyaman dibuka lewat HP).
 
 ## Peran
 
